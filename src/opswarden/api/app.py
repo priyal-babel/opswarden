@@ -80,6 +80,7 @@ def _start_incident(payload: dict[str, Any], client: str) -> dict[str, Any]:
 
 # ------------------------------------------------------------------ API
 @app.get("/healthz")
+@app.get("/api/health")  # Cloud Run reserves paths ending in 'z'
 def healthz() -> dict:
     return {"ok": True, "store": get_settings().store_backend}
 

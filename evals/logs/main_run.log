@@ -1,0 +1,18 @@
+[run 0] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=16108
+[run 0] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=1 tokens=18045
+[run 0] S03-memory-leak-inventory              status=resolved           resolved=True  rca=False revisions=0 tokens=11647
+[run 0] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=True  revisions=0 tokens=14293
+[run 0] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=1 tokens=18970
+[run 0] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=True  revisions=1 tokens=33160
+[run 0] S07-feature-flag                       status=resolved           resolved=True  rca=False revisions=2 tokens=25078
+[run 0] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=9976
+[run 0] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=0 tokens=15204
+[run 0] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=0 tokens=13215
+/Users/priyalbabel/Library/Application Support/Claude/scratch-workspaces/9188ab06-4790-4fad-a16c-81b822380407/759813b4-0788-44ff-8d43-fa4a3f2bf3ce/scratch-2026-12-04-a55d06/opswarden/.venv/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:4159: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[run 0] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=12239
+[run 0] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=8664
+[run 1] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=10019
+[run 1] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=1 tokens=23218
+[run 1] S03-memory-leak-inventory              status=resolved           resolved=True  rca=True  revisions=0 tokens=8461
+[run 1] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=False revisions=0 tokens=11633

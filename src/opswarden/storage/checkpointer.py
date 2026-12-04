@@ -14,6 +14,9 @@ Layout (collection paths):
 The structure mirrors langgraph.checkpoint.sqlite.SqliteSaver (same
 semantics for get_tuple/list/put/put_writes) re-expressed on a document store.
 """
+# Adapted from https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/__init__.py
+# — SqliteSaver's checkpoint/pending-write semantics and its get_next_version() scheme, re-implemented on DocStore
+#   so the same durable checkpointer runs on SQLite locally and on Firestore on Cloud Run.
 from __future__ import annotations
 
 import base64
@@ -79,9 +82,12 @@ class DocStoreSaver(BaseCheckpointSaver[str]):
         if cid := get_checkpoint_id(config):
             doc = self.store.get(col, cid)
             return self._to_tuple(thread_id, ns, cid, doc) if doc else None
-        for cid, doc in self.store.list(col, descending=True, limit=1):
-            return self._to_tuple(thread_id, ns, cid, doc)
-        return None
+        # The thread marker tracks the latest checkpoint id per namespace, so the
+        # hot path is a point read (no descending query / index needed).
+        marker = self.store.get("threads", thread_id) or {}
+        cid = (marker.get("latest") or {}).get(ns or "root")
+        doc = self.store.get(col, cid) if cid else None
+        return self._to_tuple(thread_id, ns, cid, doc) if doc else None
 
     def list(
         self,
@@ -129,9 +135,12 @@ class DocStoreSaver(BaseCheckpointSaver[str]):
             "metadata": get_checkpoint_metadata(config, metadata),
             "parent_checkpoint_id": conf.get("checkpoint_id"),
         })
-        marker = self.store.get("threads", thread_id) or {"thread_id": thread_id, "namespaces": []}
-        if ns not in marker["namespaces"]:
-            marker["namespaces"].append(ns)
+        marker = self.store.get("threads", thread_id) or {"thread_id": thread_id, "namespaces": [], "latest": {}}
+        latest = marker.setdefault("latest", {})
+        if ns not in marker["namespaces"] or latest.get(ns or "root", "") < checkpoint["id"]:
+            if ns not in marker["namespaces"]:
+                marker["namespaces"].append(ns)
+            latest[ns or "root"] = max(latest.get(ns or "root", ""), checkpoint["id"])
             self.store.set("threads", thread_id, marker)
         return {"configurable": {"thread_id": thread_id, "checkpoint_ns": ns, "checkpoint_id": checkpoint["id"]}}
 
@@ -185,7 +194,7 @@ class DocStoreSaver(BaseCheckpointSaver[str]):
         self.delete_thread(thread_id)
 
     def get_next_version(self, current: str | None, channel: None) -> str:
-        # Same monotonically increasing scheme as SqliteSaver.
+        # Adapted from SqliteSaver.get_next_version (URL above) — same monotonically increasing version ids.
         import random
 
         if current is None:

@@ -111,6 +111,8 @@ def grade(scenario_id: str, iid: str, rec: dict, st: dict, gt: dict, proposals: 
         "n_remediations": len(st.get("remediation_attempts", [])),
         "plan_revisions": st.get("revisions", 0),
         "self_correction_events": sum(1 for e in events if e["kind"] == "self_correction"),
+        "policy_reproposals": sum(1 for e in events if e["node"] == "propose" and e["kind"] == "guardrail"),
+        "human_rejections": len(st.get("human_feedback", [])),
         "corrected_and_resolved": bool(gt["all_resolved"]) and st.get("revisions", 0) > 0,
         "tool_calls": st.get("tool_calls", 0),
         "llm_calls": usage.get("llm_calls", 0),

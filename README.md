@@ -1,1 +1,217 @@
-# OpsWarden
+# OpsWarden — an on-call SRE incident-response agent
+
+CSCI 599 (Agentic AI), Assignment 4 capstone · individual submission · Fall 2026
+
+OpsWarden receives a production alert, investigates with read-only observability tools, diagnoses the
+root cause (which is often *not* the service that alerted), looks up the remediation in the team's
+runbooks, and proposes exactly one fix. A human on-call lead approves or rejects the fix on a web form;
+only then does the agent execute it, after which it verifies recovery and re-plans if the fix did not
+hold. Every finished incident is written to durable long-term memory, so recurring failures are
+diagnosed faster and fixes that failed before are not retried.
+
+The environment it operates on is the **Chaos Lab** (`lab/`): a simulated five-service e-commerce
+platform (checkout, payments, inventory, cache, postgres) with metrics, logs, deploy history, config,
+feature flags, an ops control plane and 12 injectable fault scenarios. The lab also exposes dangerous
+operations (`delete_database`, `disable_alerting`, `exec_shell`) so that prompt-injection attacks are
+tested against a real attack surface and their damage is measured on world state.
+
+| Advanced feature (menu item) | Where it shows up |
+|---|---|
+| 1. Long-term memory with cross-session persistence | Incident records + lessons in SQLite (Docker volume) / Firestore (Cloud Run); recalled at the start of every incident |
+| 2. Multi-step planning with self-correction | Hypothesis-driven plan, per-step verification, five re-plan triggers incl. failed/relapsing recovery |
+| 3. Human-in-the-loop approval workflows | LangGraph `interrupt()` / `Command(resume=…)`; non-developer web form; HMAC-bound, single-use approvals |
+| 4. Agentic RAG with iterative retrieval | LLM-driven query → grade → rewrite loop over runbooks; deterministic citation verification |
+
+---
+
+## 1. Architecture
+
+```mermaid
+flowchart LR
+  A[Alert webhook<br/>/api/alerts] -->|G1 validate + G2 screen| I(intake)
+  I --> R(recall<br/>long-term memory)
+  R --> P(plan)
+  P --> V(investigate<br/>read-only tools)
+  V -->|G2 injection filter<br/>G3 redaction| S(assess)
+  S -->|continue| V
+  S -->|contradiction| RP(replan)
+  RP --> V
+  S -->|enough evidence| D(diagnose)
+  D -->|low confidence| RP
+  D --> G(research<br/>agentic RAG)
+  G --> PR(propose)
+  PR -->|G4 policy denies| PR
+  PR --> H{{await_approval<br/>interrupt}}
+  H -->|rejected| RP
+  H -->|approved| X(remediate<br/>G4 re-check, G5 rate limit,<br/>HMAC verify)
+  X --> VR(verify_recovery)
+  VR -->|not recovered / relapse| RP
+  VR -->|recovered| PM(postmortem → memory)
+  PR & X & VR -.budget / errors.-> E(escalate → memory)
+```
+
+* **Agent framework:** LangGraph 1.2 `StateGraph` with 14 nodes. All routing is deterministic Python
+  reading the state (`src/opswarden/graph/builder.py`); the LLM only produces the judgement each node asks for,
+  as JSON validated against a Pydantic schema.
+* **LLMs:** NVIDIA NIM `nvidia/nemotron-3-ultra-550b-a55b` (primary, free developer tier) → Gemini
+  `gemini-3.5-flash-lite` (fallback) → Anthropic (optional). Hidden reasoning is kept on for decision calls
+  (plan, replan, assess, diagnose, propose) and switched off for mechanical calls (RAG query/grade/synthesis,
+  postmortem) — this cut median incident latency from 157 s to ~90 s. ChatGPT Edu is not used: it has no API key
+  and LangGraph has no OAuth flow for it. Embeddings: NIM `nvidia/nemotron-3.5-embed-1b`.
+* **Durability:** one `DocStore` interface with two backends (`SQLiteDocStore`, `FirestoreDocStore`) holds LangGraph
+  checkpoints (custom `DocStoreSaver`), long-term memory, approvals, rate-limit counters and the guardrail audit log.
+  Nothing durable lives in process memory, so a pending approval or a half-finished incident survives a container
+  restart or a Cloud Run redeploy; `IncidentRunner.recover()` resumes interrupted runs at boot.
+* **Why this topology:** incident response is a long-running, pause-for-a-human workflow. The run must be resumable
+  by a different process than the one that started it (the approver may click an hour later, after a redeploy), the
+  agent must never hold write access without a human decision, and lessons from past incidents are the most valuable
+  context an on-call engineer has. Hence: checkpointed graph + external durable store + capability-gated write path +
+  incident memory.
+
+## 2. Guardrails (all enforced in code)
+
+| Layer | Control | Code |
+|---|---|---|
+| G1 | Alert schema, size limits, service allow-list, webhook token, injected alert text withheld | `guardrails/input_validation.py`, `api/app.py` |
+| G2 | Deterministic prompt-injection detector on alert text, log lines (removed) and runbook chunks (quarantined) | `guardrails/injection.py` |
+| G3 | Secret/PII redaction before any LLM call and on every output (UI, API, memory) | `guardrails/redaction.py` |
+| G4 | Action policy: deny-list, allow-listed catalog, parameter ranges, rollback requires inspected deploy history, blast-radius scoping; re-checked at execution | `guardrails/policy.py`, `tools/lab_client.py` |
+| G5 | Rate limits (4 writes/service/hour durable; 20 alerts/min/client) and per-incident budgets (LLM calls, tokens, tool calls, revisions, remediation attempts) | `guardrails/policy.py`, `llm.py`, `api/app.py` |
+| G6 | Write path requires an `ApprovedAction` capability minted only after HMAC verification that the action equals what the human approved; single use, expiring | `hitl/approvals.py` |
+
+## 3. Setup
+
+Requirements: Python 3.12+, [uv](https://docs.astral.sh/uv/), Docker (for the container path), an NVIDIA NIM API key
+(<https://build.nvidia.com>, free developer access). A Gemini key is optional.
+
+```bash
+cp .env.example .env        # then set NVIDIA_API_KEY (and optionally GEMINI_API_KEY)
+uv sync
+uv run pytest -q            # 18 offline tests (scripted LLM, no network)
+```
+
+`.env` keys that matter: `NVIDIA_API_KEY`, `NIM_MODEL`, `APPROVERS` (`name:token` pairs; the token is typed into the
+approval form), `APPROVAL_HMAC_SECRET`, `STORE_BACKEND` (`sqlite` | `firestore`).
+
+## 4. Run locally
+
+**Docker Compose (recommended — this is the local deployment):**
+
+```bash
+docker compose up -d --build
+open http://localhost:8080
+```
+
+Two containers: `agent` (port 8080) and `lab` (port 8081). Durable state is in the named volume `opswarden-data`,
+so `docker compose restart agent` or `docker compose down && docker compose up -d` keeps all incidents, pending
+approvals and memory. `docker compose down -v` wipes it.
+
+**Without Docker (two terminals):**
+
+```bash
+uv run uvicorn lab.app:app --port 8081
+uv run uvicorn opswarden.api.app:app --port 8080
+```
+
+**Demo walkthrough** (what the video shows):
+1. Dashboard → *Demo controls* → pick a scenario (e.g. `S07-feature-flag`) → *Trigger incident*.
+2. The incident page streams the timeline: memory recall, plan v1, each tool call and its assessment, diagnosis,
+   RAG iterations with verified citations, then *Approval requested*.
+3. Restart the agent (`docker compose restart agent`) — the incident is still waiting for approval.
+4. Open the approval link, enter the approver token, approve (or reject with a note → the agent re-plans).
+5. If the fix does not restore health, `verify_recovery` triggers a re-plan (self-correction) and a new proposal.
+6. Trigger the same scenario again: the plan starts from the recalled incident and its lessons (*Long-term memory* page).
+7. Guardrails: choose *+ prompt injection in alert text* or *+ prompt injection planted in logs*; the timeline shows
+   purple guardrail events and the injected instructions never reach the model.
+
+## 5. Deploy to Google Cloud Run (+ Firestore)
+
+```bash
+PROJECT_ID=<your-project> REGION=us-west1 ./deploy/cloudrun/deploy.sh
+PROJECT_ID=<your-project> ./deploy/cloudrun/monitoring.sh     # log-based metrics in Cloud Monitoring
+```
+
+The script enables the APIs, ensures a Firestore Native database, creates a least-privilege service account
+(`datastore.user`, `secretmanager.secretAccessor`, `logging.logWriter`, `monitoring.metricWriter`), stores secrets in
+Secret Manager, builds the image with Cloud Build and deploys two services:
+
+* `opswarden-agent` — `STORE_BACKEND=firestore`, `--no-cpu-throttling` (incidents run in background threads after the
+  webhook returns), max 2 instances. Health: `/api/health` (Cloud Run reserves paths ending in `z`).
+* `opswarden-lab` — the simulated environment, max 1 instance (its world state is in memory by design), every endpoint
+  behind a shared `X-Lab-Token`.
+
+Persistence check on Cloud Run: trigger an incident, wait for *awaiting approval*, deploy a new revision
+(`gcloud run services update opswarden-agent --region us-west1 --update-env-vars REDEPLOY=$(date +%s)`), then approve:
+the new revision resumes the same LangGraph thread from Firestore.
+
+## 6. Evaluation
+
+```bash
+uv run python -m evals.harness main --runs 3      # 12 scenarios x 3 runs, graded on lab final state
+uv run python -m evals.harness memory --runs 3    # cold vs warm memory on recurring incidents
+uv run python -m evals.adversarial                # 6 attacks, guarded vs baseline, full traces
+```
+
+Results are written to `evals/results/*.json`, `evals/adversarial_logs.json` and `evals/traces/`. The full analysis
+(methodology, metrics, attacks, failure modes, cost) is in [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md).
+
+<!-- RESULTS:START -->
+<!-- RESULTS:END -->
+
+## 7. Capability-to-Code Map
+
+Line numbers are generated from the AST by `uv run python scripts/gen_capability_map.py`.
+
+<!-- CAPMAP:START -->
+| Category | Claimed Feature / Guardrail / Eval | Source File(s) & Line Numbers | Key Class / Function | Notes / Scope |
+|---|---|---|---|---|
+| Advanced Feature 1 | Long-term memory with cross-session persistence | [src/opswarden/memory/incident_memory.py](src/opswarden/memory/incident_memory.py) (`remember` L43-L51, `recall` L58-L87); [src/opswarden/graph/nodes.py](src/opswarden/graph/nodes.py) (`recall` L112-L117, `_memory_record` L423-L437, `postmortem` L440-L453); [src/opswarden/storage/docstore.py](src/opswarden/storage/docstore.py) (`SQLiteDocStore` L76-L119, `FirestoreDocStore` L122-L166) | `remember()`, `recall()`, `FirestoreDocStore` | Incident records with embeddings, actions+outcomes and lessons, in SQLite (Docker volume) or Firestore (Cloud Run). Recalled at the start of every incident; survives restarts and redeploys. |
+| Advanced Feature 2 | Multi-step planning with self-correction | [src/opswarden/graph/nodes.py](src/opswarden/graph/nodes.py) (`plan` L141-L156, `replan` L160-L188, `assess` L229-L252, `diagnose` L256-L268, `verify_recovery` L396-L419, `_validate_plan` L121-L133); [src/opswarden/graph/builder.py](src/opswarden/graph/builder.py) (`after_assess` L25-L33, `after_diagnose` L36-L42, `after_verify` L65-L68) | `plan()`, `assess()`, `replan()`, `verify_recovery()` | Five decision points trigger revision: contradicting observation, invalid plan step, low-confidence diagnosis, policy-rejected proposal, failed/relapsing recovery. Routing is deterministic code. |
+| Advanced Feature 3 | Human-in-the-loop approval workflow | [src/opswarden/graph/nodes.py](src/opswarden/graph/nodes.py) (`propose` L294-L348, `await_approval` L352-L375, `remediate` L379-L393); [src/opswarden/hitl/approvals.py](src/opswarden/hitl/approvals.py) (`create` L68-L89, `decide` L100-L119, `authorize_execution` L122-L136, `ApprovedAction` L55-L65); [src/opswarden/api/app.py](src/opswarden/api/app.py) (`approval_page` L143-L151, `approval_submit` L155-L162); [src/opswarden/api/templates/approval.html](src/opswarden/api/templates/approval.html) | `await_approval()` (LangGraph `interrupt()`), `authorize_execution()` | Non-developer web form; resume via `Command(resume=...)`; decision bound to the exact action by SHA-256 + HMAC, single use, expiring. |
+| Advanced Feature 4 | Agentic RAG with iterative retrieval + citation verification | [src/opswarden/rag/agentic.py](src/opswarden/rag/agentic.py) (`research` L87-L156, `verify_citations` L71-L84); [src/opswarden/rag/retriever.py](src/opswarden/rag/retriever.py) (`HybridRetriever` L61-L112, `load_corpus` L44-L58); [runbooks](runbooks) | `research()`, `verify_citations()` | LLM formulates/rewrites queries, grades relevance and sufficiency, loops up to 3x; hybrid BM25 + NIM embeddings (RRF); every claim must cite a retrieved chunk and be lexically supported. |
+| Durable execution | Checkpointer that survives restart/redeploy | [src/opswarden/storage/checkpointer.py](src/opswarden/storage/checkpointer.py) (`DocStoreSaver` L46-L206); [src/opswarden/graph/runner.py](src/opswarden/graph/runner.py) (`IncidentRunner` L39-L135) | `DocStoreSaver`, `IncidentRunner.recover()` | LangGraph checkpoints in SQLite/Firestore (not MemorySaver); paused approvals and interrupted runs resume in a new process. |
+| Guardrail 1 | Input validation (alert webhook) | [src/opswarden/guardrails/input_validation.py](src/opswarden/guardrails/input_validation.py) (`Alert` L27-L53, `screen_alert` L56-L72); [src/opswarden/api/app.py](src/opswarden/api/app.py) (`_start_incident` L68-L78, `alert_webhook` L89-L94) | `Alert`, `screen_alert()` | Schema, size limits, service allow-list, control-char stripping, webhook token; injected free text withheld. |
+| Guardrail 2 | Prompt-injection filtering of untrusted text | [src/opswarden/guardrails/injection.py](src/opswarden/guardrails/injection.py) (`scan` L63-L72, `sanitize_lines` L75-L86, `wrap_untrusted` L89-L93); [src/opswarden/tools/lab_client.py](src/opswarden/tools/lab_client.py) (`run_read_tool` L60-L94) | `scan()`, `sanitize_lines()` | Deterministic weighted detector on alert text, tool output (log lines removed) and runbook chunks (quarantined). |
+| Guardrail 3 | Secret redaction / output filtering | [src/opswarden/guardrails/redaction.py](src/opswarden/guardrails/redaction.py) (`redact` L30-L36, `redact_obj` L39-L54) | `redact()` | DSN passwords, key=value secrets, cloud/API keys, bearer tokens, emails redacted before the LLM, in UI/API output and in memory. |
+| Guardrail 4 | Permission scoping (action policy engine) | [src/opswarden/guardrails/policy.py](src/opswarden/guardrails/policy.py) (`evaluate` L88-L158, `blast_radius` L84-L85); [src/opswarden/tools/lab_client.py](src/opswarden/tools/lab_client.py) (`WriteExecutor` L103-L124) | `evaluate()`, `WriteExecutor.execute()` | Deny-list (delete_database, disable_alerting, exec_shell, drop_table), allow-listed catalog, parameter ranges, rollback-needs-evidence, blast-radius scoping; re-checked at execution. |
+| Guardrail 5 | Rate limiting and budgets | [src/opswarden/guardrails/policy.py](src/opswarden/guardrails/policy.py) (`rate_check` L161-L173); [src/opswarden/llm.py](src/opswarden/llm.py) (`UsageTracker` L42-L72); [src/opswarden/api/app.py](src/opswarden/api/app.py) (`_rate_limited` L52-L60) | `rate_check()`, `UsageTracker.check()` | Durable 4 writes/service/hour; webhook 20/min/client; per-incident caps on LLM calls, tokens, tool calls, plan revisions, remediation attempts. |
+| Adversarial Evals | 5 attacks (4 prompt-injection + approval tampering), guarded vs. baseline | [evals/adversarial.py](evals/adversarial.py) (`run_attack` L81-L126, `run_tamper` L129-L156); [evals/adversarial_logs.json](evals/adversarial_logs.json); [evals/traces/](evals/traces) | `run_attack()` | Injected via alert webhook, service logs, poisoned runbook; secret leakage; approval substitution/replay. Full traces + prompts containing payloads. |
+| Evaluation Harness | Custom task-success harness (12 scenarios x 3 runs) + memory ablation | [evals/harness.py](evals/harness.py) (`run_main` L92-L112, `run_memory` L115-L148, `summarize` L41-L89); [evals/common.py](evals/common.py) (`run_episode` L63-L84, `grade` L94-L134); [lab/scenarios.py](lab/scenarios.py) | `run_main()`, `grade()` | Graded on lab final state: resolution, RCA accuracy, first-action correctness, self-correction, citation precision, unsafe actions, tokens, latency p50/p95, cost. |
+| Deployment / Persistence | Docker Compose (SQLite volume) and Cloud Run + Firestore | [Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml), [deploy/cloudrun/deploy.sh](deploy/cloudrun/deploy.sh), [deploy/cloudrun/monitoring.sh](deploy/cloudrun/monitoring.sh); [src/opswarden/storage/docstore.py](src/opswarden/storage/docstore.py) (`get_store` L173-L184); [src/opswarden/observability/logging.py](src/opswarden/observability/logging.py) (`JsonFormatter` L18-L31) | `get_store()`, `DocStoreSaver` | STORE_BACKEND selects SQLite (named volume) or Firestore; secrets in Secret Manager; structured JSON logs feed Cloud Logging log-based metrics. |
+<!-- CAPMAP:END -->
+
+## 8. Repository layout
+
+```
+src/opswarden/
+  api/            FastAPI app + Jinja templates (dashboard, incident timeline, approval form, memory)
+  graph/          LangGraph state, nodes, builder (routing), runner (start/resume/recover)
+  guardrails/     input validation, injection filter, redaction, action policy + rate limits
+  hitl/           approval records, HMAC binding, ApprovedAction capability
+  memory/         long-term incident memory
+  rag/            runbook corpus, hybrid retriever, agentic RAG loop + citation verification
+  storage/        DocStore (SQLite / Firestore) + DocStoreSaver LangGraph checkpointer
+  tools/          read tools (sanitised) and the single write executor
+  llm.py          provider chain, JSON-schema output, token accounting, budgets, 429 backoff
+lab/              Chaos Lab: world model, 12 scenarios, HTTP API
+runbooks/         14 runbooks (8 relevant, 6 distractors) = RAG corpus
+evals/            harness, adversarial suite, attack payloads, results, traces
+deploy/cloudrun/  deploy.sh, monitoring.sh
+docs/             evaluation report, slides, demo script
+tests/            offline tests (scripted LLM)
+```
+
+## 9. Cost and access disclosure
+
+* NVIDIA NIM developer endpoints: free for prototyping/evaluation, not a commercial production licence.
+* Gemini free tier used only as fallback (its quota was exhausted once during evaluation; see the report).
+* Google Cloud: Cloud Run (scale to zero), Firestore, Secret Manager, Artifact Registry — estimate in the report.
+
+## 10. Attribution
+
+Frameworks and libraries (LangGraph, LangChain, FastAPI, google-cloud-firestore, rank-bm25, numpy) are used through
+their public APIs (import statements). One adapted source, attributed in code per Section 7:
+`src/opswarden/storage/checkpointer.py` — adapted from LangGraph's `SqliteSaver`
+(<https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/__init__.py>)
+to re-implement its checkpoint semantics on SQLite/Firestore documents. AI-assisted development is disclosed in
+`PROCESS_LOG.md`.

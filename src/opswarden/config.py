@@ -30,12 +30,15 @@ class Settings:
     llm_providers: str = field(default_factory=lambda: os.getenv("LLM_PROVIDERS", "nim,gemini,anthropic"))
     nvidia_api_key: str | None = field(default_factory=lambda: os.getenv("NVIDIA_API_KEY"))
     nim_base_url: str = field(default_factory=lambda: os.getenv("NIM_BASE_URL", "https://integrate.api.nvidia.com/v1"))
-    nim_model: str = field(default_factory=lambda: os.getenv("NIM_MODEL", "meta/llama-3.3-70b-instruct"))
-    nim_embed_model: str = field(default_factory=lambda: os.getenv("NIM_EMBED_MODEL", "nvidia/nv-embedqa-e5-v5"))
+    nim_model: str = field(default_factory=lambda: os.getenv("NIM_MODEL", "nvidia/nemotron-3-ultra-550b-a55b"))
+    nim_embed_model: str = field(default_factory=lambda: os.getenv("NIM_EMBED_MODEL", "nvidia/nemotron-3.5-embed-1b"))
     gemini_api_key: str | None = field(default_factory=lambda: os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY"))
-    gemini_model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-2.5-flash"))
+    gemini_model: str = field(default_factory=lambda: os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite"))
     anthropic_api_key: str | None = field(default_factory=lambda: os.getenv("ANTHROPIC_API_KEY"))
     anthropic_model: str = field(default_factory=lambda: os.getenv("ANTHROPIC_MODEL", "claude-haiku-4-5"))
+    # Calls that keep the model's hidden reasoning on; all others run with thinking disabled.
+    thinking_purposes: str = field(default_factory=lambda: os.getenv(
+        "THINKING_PURPOSES", "plan,replan,assess,diagnose,propose"))
     llm_temperature: float = field(default_factory=lambda: float(os.getenv("LLM_TEMPERATURE", "0.1")))
     llm_timeout_s: float = field(default_factory=lambda: float(os.getenv("LLM_TIMEOUT_S", "90")))
 

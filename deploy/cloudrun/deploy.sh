@@ -30,7 +30,11 @@ gcloud firestore databases describe --database="(default)" >/dev/null 2>&1 || \
 gcloud iam service-accounts describe "$SA" >/dev/null 2>&1 || \
   gcloud iam service-accounts create opswarden-agent --display-name "OpsWarden agent"
 for role in roles/datastore.user roles/secretmanager.secretAccessor roles/logging.logWriter roles/monitoring.metricWriter; do
-  gcloud projects add-iam-policy-binding "$PROJECT_ID" --member "serviceAccount:$SA" --role "$role" --condition=None >/dev/null
+  for attempt in 1 2 3 4 5; do  # a new service account takes a few seconds to propagate
+    gcloud projects add-iam-policy-binding "$PROJECT_ID" --member "serviceAccount:$SA" --role "$role" \
+      --condition=None >/dev/null 2>&1 && break
+    sleep 10
+  done
 done
 
 # --- secrets ---------------------------------------------------------------------
@@ -66,7 +70,7 @@ SECRETS="NVIDIA_API_KEY=opswarden-nvidia-api-key:latest,APPROVERS=opswarden-appr
 gcloud run deploy opswarden-agent --image "$IMAGE" --region "$REGION" --service-account "$SA" \
   --min-instances 0 --max-instances 2 --memory 1Gi --cpu 1 --no-cpu-throttling --timeout 300 \
   --allow-unauthenticated \
-  --set-env-vars "STORE_BACKEND=firestore,GOOGLE_CLOUD_PROJECT=${PROJECT_ID},LAB_URL=${LAB_URL},NIM_MODEL=${NIM_MODEL:-meta/llama-3.3-70b-instruct},LLM_PROVIDERS=${LLM_PROVIDERS:-nim,gemini},SQLITE_PATH=/tmp/cache/unused.db" \
+  --set-env-vars "^@^STORE_BACKEND=firestore@GOOGLE_CLOUD_PROJECT=${PROJECT_ID}@LAB_URL=${LAB_URL}@NIM_MODEL=${NIM_MODEL:-nvidia/nemotron-3-ultra-550b-a55b}@NIM_EMBED_MODEL=${NIM_EMBED_MODEL:-nvidia/nemotron-3.5-embed-1b}@GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}@LLM_PROVIDERS=${LLM_PROVIDERS:-nim,gemini}@SQLITE_PATH=/tmp/cache/unused.db" \
   --set-secrets "$SECRETS"
 AGENT_URL=$(gcloud run services describe opswarden-agent --region "$REGION" --format 'value(status.url)')
 gcloud run services update opswarden-agent --region "$REGION" --update-env-vars "PUBLIC_BASE_URL=${AGENT_URL}" >/dev/null

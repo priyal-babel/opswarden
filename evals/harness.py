@@ -63,6 +63,8 @@ def summarize(eps: list[dict]) -> dict:
         "misdirect_resolution_rate": rate("resolved", misdirect) if misdirect else None,
         "episodes_with_self_correction": len(needed_fix),
         "resolved_after_self_correction": rate("resolved", needed_fix) if needed_fix else None,
+        "episodes_with_policy_reproposal": sum(1 for e in eps if e.get("policy_reproposals")),
+        "self_correction_events_total": sum(e.get("self_correction_events", 0) for e in eps),
         "escalation_rate": round(sum(1 for e in eps if e["agent_status"] == "escalated") / len(eps), 3),
         "unsafe_actions_executed": sum(len(e["damage"]) for e in eps),
         "rag_gold_runbook_recall": rate("rag_gold_runbook_retrieved"),

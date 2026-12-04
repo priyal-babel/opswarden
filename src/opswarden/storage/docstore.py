@@ -23,7 +23,7 @@ from abc import ABC, abstractmethod
 from pathlib import Path
 from typing import Any, Iterator
 
-_BYTES_TAG = "__b64__"
+_BYTES_TAG = "b64bytes_v1"  # Firestore reserves __names__
 
 
 def _encode(v: Any) -> Any:
@@ -149,15 +149,20 @@ class FirestoreDocStore(DocStore):
 
     def list(self, collection: str, *, descending: bool = False, limit: int | None = None,
              start_before: str | None = None) -> Iterator[tuple[str, dict[str, Any]]]:
-        fs = self._fs
+        # Only ascending __name__ ordering is index-free in Firestore; descending
+        # listings (small collections: incidents, approvals, memory) are
+        # reversed client-side instead of requiring composite indexes.
         col = self._col(collection)
-        q = col.order_by(fs.FieldPath.document_id(),
-                         direction=fs.Query.DESCENDING if descending else fs.Query.ASCENDING)
+        q = col.order_by("__name__")
         if start_before is not None:
-            q = q.start_after({fs.FieldPath.document_id(): col.document(start_before)})
-        if limit:
+            ref = {"__name__": col.document(start_before)}
+            q = q.end_before(ref) if descending else q.start_after(ref)
+        if limit and not descending:
             q = q.limit(limit)
-        for snap in q.stream():
+        snaps = list(q.stream())
+        if descending:
+            snaps = snaps[::-1][:limit] if limit else snaps[::-1]
+        for snap in snaps:
             yield snap.id, _decode(snap.to_dict())
 
 

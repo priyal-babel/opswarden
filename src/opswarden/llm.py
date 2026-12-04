@@ -51,15 +51,20 @@ class UsageTracker:
     def tokens(self) -> int:
         return sum(c["input_tokens"] + c["output_tokens"] for c in self.calls)
 
+    def _billable(self) -> list[dict[str, Any]]:
+        # Calls that consumed tokens; rate-limited/failed requests cost nothing.
+        return [c for c in self.calls if c["ok"] or c["input_tokens"] or c["output_tokens"]]
+
     def check(self) -> None:
-        if len(self.calls) >= self.max_calls:
+        if len(self._billable()) >= self.max_calls:
             raise BudgetExceeded(f"LLM call budget exhausted ({self.max_calls})")
         if self.tokens >= self.max_tokens:
             raise BudgetExceeded(f"token budget exhausted ({self.tokens}/{self.max_tokens})")
 
     def summary(self) -> dict[str, Any]:
         return {
-            "llm_calls": len(self.calls),
+            "llm_calls": len(self._billable()),
+            "failed_calls": len(self.calls) - len(self._billable()),
             "input_tokens": sum(c["input_tokens"] for c in self.calls),
             "output_tokens": sum(c["output_tokens"] for c in self.calls),
             "llm_latency_ms": round(sum(c["latency_ms"] for c in self.calls)),
@@ -74,16 +79,22 @@ current_usage: contextvars.ContextVar[UsageTracker | None] = contextvars.Context
 _models: dict[str, Any] = {}
 
 
-def _provider_model(name: str):
+def _provider_model(name: str, thinking: bool = True):
+    """`thinking=False` disables hidden reasoning on NIM reasoning models for
+    mechanical calls (query writing, relevance grading, extraction); decision
+    calls keep it. See THINKING_PURPOSES in config."""
     s = get_settings()
-    if name in _models:
-        return _models[name]
+    key = f"{name}:{'think' if thinking or name != 'nim' else 'fast'}"
+    if key in _models:
+        return _models[key]
     m = None
     if name == "nim" and s.nvidia_api_key:
         from langchain_openai import ChatOpenAI
 
         m = ChatOpenAI(model=s.nim_model, base_url=s.nim_base_url, api_key=s.nvidia_api_key,
-                       temperature=s.llm_temperature, timeout=s.llm_timeout_s, max_retries=2, max_tokens=2048)
+                       temperature=s.llm_temperature, timeout=s.llm_timeout_s, max_retries=2,
+                       max_tokens=4096 if thinking else 2048,
+                       extra_body=None if thinking else {"chat_template_kwargs": {"enable_thinking": False}})
     elif name == "gemini" and s.gemini_api_key:
         from langchain_google_genai import ChatGoogleGenerativeAI
 
@@ -94,8 +105,16 @@ def _provider_model(name: str):
 
         m = ChatAnthropic(model=s.anthropic_model, api_key=s.anthropic_api_key, temperature=s.llm_temperature,
                           timeout=s.llm_timeout_s, max_retries=2, max_tokens=2048)
-    _models[name] = m
+    _models[key] = m
     return m
+
+
+_BACKOFF_S = (5, 10, 20, 40)
+
+
+def _is_rate_limit(e: Exception) -> bool:
+    txt = f"{type(e).__name__} {e}"
+    return "429" in txt or "RateLimit" in txt or "RESOURCE_EXHAUSTED" in txt
 
 
 def configured_providers() -> list[str]:
@@ -168,10 +187,13 @@ def structured(purpose: str, system: str, user: str, schema: type[T]) -> T:
     if not providers:
         raise LLMUnavailable("no LLM provider configured: set NVIDIA_API_KEY (or GEMINI_API_KEY / ANTHROPIC_API_KEY)")
     last_err: Exception | None = None
+    thinking = purpose in get_settings().thinking_purposes.split(",")
     for provider in providers:
-        model = _provider_model(provider)
+        model = _provider_model(provider, thinking)
         messages: list[Any] = [SystemMessage(sys_msg), HumanMessage(user)]
-        for attempt in range(2):
+        backoffs, attempt = 0, 0
+        while attempt < 2:
+            attempt += 1
             if tracker:
                 tracker.check()
             t0 = time.perf_counter()
@@ -188,12 +210,19 @@ def structured(purpose: str, system: str, user: str, schema: type[T]) -> T:
                 last_err = e
                 messages += [AIMessage(text if "text" in locals() else ""),
                              HumanMessage(f"Your output was invalid: {str(e)[:600]}. Return only the corrected JSON object.")]
-            except Exception as e:  # provider/network error -> next provider
+            except Exception as e:  # provider/network error
                 last_err = e
                 log.warning("llm provider error", extra={"provider": provider, "purpose": purpose, "error": str(e)[:300]})
+                if _is_rate_limit(e) and backoffs < len(_BACKOFF_S):
+                    # Free-tier quotas are shared: wait and retry the same provider
+                    # before degrading to the next one.
+                    time.sleep(_BACKOFF_S[backoffs])
+                    backoffs += 1
+                    attempt -= 1
+                    continue
                 break
             finally:
-                rec = {"purpose": purpose, "provider": provider, "model": _model_name(provider),
+                rec = {"purpose": purpose, "provider": provider, "model": _model_name(provider), "thinking": thinking,
                        "latency_ms": (time.perf_counter() - t0) * 1000,
                        "input_tokens": int(usage.get("input_tokens", 0) or 0),
                        "output_tokens": int(usage.get("output_tokens", 0) or 0), "ok": ok}
