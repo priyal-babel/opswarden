@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Approve {{ a.action }} · OpsWarden{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>Approval request {{ a.id }} <span class="pill s-{{ 'awaiting_approval' if a.status=='pending' else a.status }}">{{ a.status }}</span></h1>
+  {% if error %}<div class="alert-box">{{ error }}</div>{% endif %}
+  <p>Incident <a href="/incidents/{{ a.incident_id }}">{{ a.incident_id }}</a> · requested {{ a.created_at[:19] }} UTC · expires {{ a.expires_at[:19] }} UTC</p>
+  <h2>The agent wants to run</h2>
+  <pre style="font-size:15px">{{ a.action }}({{ a.params | tojson }})   risk: {{ a.risk }}</pre>
+  <h3>Diagnosis</h3><p>{{ a.diagnosis.root_cause_service }}/{{ a.diagnosis.category }} (confidence {{ a.diagnosis.confidence }}): {{ a.diagnosis.summary }}</p>
+  <h3>Why</h3><p>{{ a.rationale }}</p>
+  <h3>Expected outcome</h3><p>{{ a.expected_outcome }}</p>
+  <h3>Runbook evidence</h3>
+  {% for c in cites %}<details><summary><b>{{ c.id }}</b> {{ c.title }} — {{ c.section }}</summary><pre>{{ c.text }}</pre></details>{% else %}<p class="muted">No runbook citations.</p>{% endfor %}
+  <p class="muted mono">action hash {{ a.action_hash[:16] }}… — the executor will refuse anything that differs from exactly this action.</p>
+</div>
+{% if a.status == 'pending' %}
+<div class="card"><h2>Decision</h2>
+<form method="post">
+  <p><label>Approver token<br><input type="password" name="approver_token" required autocomplete="off"></label></p>
+  <p><label>Note (shown to the agent on rejection)<br><textarea name="note" rows="3" cols="70"></textarea></label></p>
+  <button class="btn-primary" name="decision" value="approve">Approve and execute</button>
+  <button class="btn-danger" name="decision" value="reject">Reject</button>
+</form></div>
+{% else %}<div class="card">Decided by {{ a.approver }} at {{ (a.decided_at or '')[:19] }}. {{ a.note }}</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="card"><h1>Long-term incident memory</h1>
+<p class="muted">{{ records|length }} records in the durable store ({{ settings.store_backend }}). Recalled at the start of every new incident and given to the planner and proposer.</p>
+<table><tr><th>Incident</th><th>Signature</th><th>Root cause</th><th>Actions → outcome</th><th>Lessons</th><th>Resolved</th></tr>
+{% for r in records %}<tr><td><a href="/incidents/{{ r.incident_id }}">{{ r.incident_id }}</a><div class="muted">{{ r.created_at[:19] }}</div></td>
+<td>{{ r.signature }}</td><td>{{ r.root_cause_service }}/{{ r.category }}<div class="muted">{{ r.root_cause_summary }}</div></td>
+<td class="mono">{% for a in r.actions %}{{ a.action }}({{ a.params }}) → {{ a.outcome }}<br>{% endfor %}</td>
+<td>{% for l in r.lessons %}• {{ l }}<br>{% endfor %}</td><td>{{ r.resolved }}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">Empty.</td></tr>{% endfor %}</table></div>
+{% endblock %}

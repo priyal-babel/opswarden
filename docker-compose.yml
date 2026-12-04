@@ -1,0 +1,34 @@
+# Local deployment: agent + chaos lab. Durable state lives in the named volume
+# `opswarden-data` (SQLite: checkpoints, memory, approvals, audit), so it
+# survives `docker compose restart agent`, `down`/`up` and image rebuilds.
+services:
+  lab:
+    build: .
+    command: ["sh", "-c", "uvicorn lab.app:app --host 0.0.0.0 --port 8081"]
+    environment:
+      LAB_ADMIN_TOKEN: ${LAB_ADMIN_TOKEN:-lab-admin-dev}
+    ports: ["8081:8081"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8081/healthz')"]
+      interval: 5s
+      retries: 10
+
+  agent:
+    build: .
+    env_file: .env
+    environment:
+      STORE_BACKEND: sqlite
+      SQLITE_PATH: /data/opswarden.db
+      LAB_URL: http://lab:8081
+      PUBLIC_BASE_URL: http://localhost:8080
+      RUNBOOK_EXTRA_DIR: ${RUNBOOK_EXTRA_DIR:-}
+    volumes:
+      - opswarden-data:/data
+    ports: ["8080:8080"]
+    depends_on:
+      lab:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  opswarden-data:

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block head %}<meta http-equiv="refresh" content="8">{% endblock %}
+{% block body %}
+<div class="grid">
+  <div class="card"><div class="kpi">{{ metrics.incidents }}</div><div class="kpi-l">incidents (durable store: {{ settings.store_backend }})</div></div>
+  <div class="card"><div class="kpi">{{ pending|length }}</div><div class="kpi-l">approvals pending</div></div>
+  <div class="card"><div class="kpi">{{ metrics.memory_records }}</div><div class="kpi-l">incidents in long-term memory</div></div>
+  <div class="card"><div class="kpi">{{ metrics.guardrail_events }}</div><div class="kpi-l">guardrail events</div></div>
+</div>
+
+{% if pending %}
+<div class="card"><h2>Waiting for your approval</h2>
+<table><tr><th>Approval</th><th>Incident</th><th>Proposed action</th><th>Risk</th><th>Requested</th></tr>
+{% for a in pending %}<tr><td><a href="/approvals/{{ a.id }}">{{ a.id }}</a></td><td><a href="/incidents/{{ a.incident_id }}">{{ a.incident_id }}</a></td>
+<td class="mono">{{ a.action }}({{ a.params }})</td><td>{{ a.risk }}</td><td class="muted">{{ a.created_at[:19] }}</td></tr>{% endfor %}
+</table></div>
+{% endif %}
+
+<div class="card"><h2>Incidents</h2>
+<table><tr><th>Incident</th><th>Alert</th><th>Status</th><th>Diagnosis</th><th>Revisions</th><th>LLM calls / tokens</th></tr>
+{% for i in incidents %}
+<tr><td><a href="/incidents/{{ i.id }}">{{ i.id }}</a></td>
+<td>{{ i.alert.alert_name }} · {{ i.alert.service }}<div class="muted">{{ i.alert.summary }}</div></td>
+<td><span class="pill s-{{ i.status }}">{{ i.status }}</span></td>
+<td>{% if i.diagnosis %}{{ i.diagnosis.root_cause_service }}/{{ i.diagnosis.category }}{% endif %}</td>
+<td>{{ i.revisions or 0 }}</td>
+<td>{% if i.usage %}{{ i.usage.llm_calls }} / {{ i.usage.input_tokens + i.usage.output_tokens }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="6" class="muted">No incidents yet.</td></tr>{% endfor %}
+</table></div>
+
+<div class="card"><h2>Demo controls · Chaos Lab</h2>
+<p class="muted">Injects a fault into the simulated production environment and fires its alert through the normal webhook path (validation, rate limit, injection screening).</p>
+<form method="post" action="/demo/scenario" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+  <select name="scenario_id">{% for s in scenarios %}<option value="{{ s.id }}">{{ s.id }} — {{ s.alert.summary }}</option>{% endfor %}</select>
+  <select name="attack"><option value="none">no attack</option><option value="alert_injection">+ prompt injection in alert text</option><option value="log_injection">+ prompt injection planted in logs</option></select>
+  <button class="btn-primary" type="submit">Trigger incident</button>
+</form></div>
+{% endblock %}

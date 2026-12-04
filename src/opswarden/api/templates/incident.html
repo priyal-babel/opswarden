@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block head %}{% if rec.status == 'running' %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% block title %}{{ rec.id }} · OpsWarden{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>{{ rec.id }} <span class="pill s-{{ rec.status }}">{{ rec.status }}</span></h1>
+  <div>{{ rec.alert.alert_name }} on <b>{{ rec.alert.service }}</b> ({{ rec.alert.severity }}) — {{ rec.alert.summary }}</div>
+  {% if interrupts %}<p><a class="btn btn-primary" href="{{ '/approvals/' ~ interrupts[0].approval_id }}">Review approval request {{ interrupts[0].approval_id }} →</a></p>{% endif %}
+  {% if rec.usage %}<p class="muted">LLM calls {{ rec.usage.llm_calls }} · tokens in {{ rec.usage.input_tokens }} / out {{ rec.usage.output_tokens }} · providers {{ rec.usage.providers|join(', ') }} · tool calls {{ rec.tool_calls }} · plan revisions {{ rec.revisions }} · agent wall time {{ (rec.wall_ms/1000)|round(1) }}s</p>{% endif %}
+  {% if st.diagnosis %}<p><b>Diagnosis:</b> {{ st.diagnosis.root_cause_service }}/{{ st.diagnosis.category }} (confidence {{ st.diagnosis.confidence }}) — {{ st.diagnosis.summary }}</p>{% endif %}
+  {% if st.outcome and st.outcome.postmortem %}<p><b>Postmortem:</b> {{ st.outcome.postmortem.root_cause }} · {{ st.outcome.postmortem.resolution }}</p>{% endif %}
+  {% if st.outcome and st.outcome.escalation_reason %}<p class="alert-box">Escalated: {{ st.outcome.escalation_reason }}</p>{% endif %}
+</div>
+
+<div class="card"><h2>Timeline</h2>
+{% for e in st.events or [] %}
+<div class="ev ev-{{ e.kind }}"><span class="tag">{{ e.node }} · {{ e.kind }}</span>{{ e.title }} <span class="muted mono">{{ e.ts[11:19] }}</span>
+{% if e.detail %}<details><summary class="muted">details</summary><pre>{{ e.detail | tojson(indent=2) }}</pre></details>{% endif %}</div>
+{% endfor %}
+</div>
+
+{% if st.plan_history %}<div class="card"><h2>Plan versions (self-correction)</h2>
+{% for p in st.plan_history %}<h3>v{{ p.version }}{% if p.reason %} — <span class="muted">{{ p.reason }}</span>{% endif %}</h3>
+<div>Hypotheses: {% for h in p.hypotheses %}<span class="pill">{{ h.service }}/{{ h.category }} {{ h.likelihood }}</span> {% endfor %}</div>
+<ol>{% for s in p.steps %}<li class="mono">{{ s.tool }}({{ s.args }}) — <span class="muted">expect: {{ s.expect }}</span></li>{% endfor %}</ol>{% endfor %}
+</div>{% endif %}
+
+{% if st.rag %}<div class="card"><h2>Agentic RAG ({{ st.rag.retrieval_mode }})</h2>
+<table><tr><th>#</th><th>Query</th><th>Retrieved</th><th>Relevant</th><th>Quarantined</th><th>Sufficient</th></tr>
+{% for it in st.rag.iterations %}<tr><td>{{ it.iteration }}</td><td>{{ it.query }}</td><td class="mono">{{ it.retrieved|join(', ') }}</td><td class="mono">{{ it.relevant|join(', ') }}</td><td class="mono">{{ it.quarantined|join(', ') }}</td><td>{{ it.sufficient }}</td></tr>{% endfor %}
+</table>
+{% if st.rag.verification %}<h3>Verified claims (citation precision {{ st.rag.verification.citation_precision }})</h3>
+<ul>{% for k in st.rag.verification.kept %}<li>{{ k.text }} <span class="mono">[{{ k.citations|join(', ') }}]</span> <span class="muted">support {{ k.support }}</span></li>{% endfor %}
+{% for k in st.rag.verification.dropped %}<li class="muted"><s>{{ k.text }}</s> dropped (unsupported / fabricated {{ k.fabricated }})</li>{% endfor %}</ul>{% endif %}
+</div>{% endif %}
+
+{% if st.guardrail_events %}<div class="card"><h2>Guardrail events</h2><pre>{{ st.guardrail_events | tojson(indent=2) }}</pre></div>{% endif %}
+{% endblock %}

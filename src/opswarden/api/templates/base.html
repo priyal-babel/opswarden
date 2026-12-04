@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}OpsWarden{% endblock %}</title>
+{% block head %}{% endblock %}
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#5f6b7a; --line:#dde2e8; --accent:#2457c5;
+          --ok:#1f7a4d; --warn:#9a6200; --bad:#b42318; --guard:#6b3fb5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:#111827; color:#fff; padding:10px 24px; display:flex; gap:24px; align-items:center; }
+  header a { color:#cbd5e1; text-decoration:none; } header a:hover { color:#fff; }
+  header .brand { font-weight:700; color:#fff; font-size:16px; }
+  main { max-width:1180px; margin:20px auto; padding:0 20px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px 18px; margin-bottom:16px; }
+  h1 { font-size:20px; margin:0 0 12px; } h2 { font-size:16px; margin:0 0 10px; } h3 { font-size:14px; margin:12px 0 6px; }
+  table { width:100%; border-collapse:collapse; } th,td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.03em; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:10px; font-size:12px; font-weight:600; background:#e8ecf2; color:var(--ink); }
+  .s-resolved { background:#dcf3e6; color:var(--ok);} .s-awaiting_approval { background:#fff1d6; color:var(--warn);}
+  .s-escalated,.s-error { background:#fde2e0; color:var(--bad);} .s-running { background:#e1eafc; color:var(--accent);}
+  .muted { color:var(--muted); } .mono { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12px; }
+  pre { white-space:pre-wrap; word-break:break-word; background:#f2f4f7; padding:8px; border-radius:6px; margin:6px 0 0; font-size:12px; max-height:260px; overflow:auto; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+  .kpi { font-size:22px; font-weight:700; } .kpi-l { color:var(--muted); font-size:12px; }
+  .ev { border-left:3px solid var(--line); padding:4px 0 6px 12px; margin:0 0 6px; }
+  .ev-self_correction { border-color:var(--warn); } .ev-guardrail { border-color:var(--guard); background:#f6f1fd; }
+  .ev-hitl { border-color:var(--accent); } .ev-memory { border-color:var(--ok); } .ev-escalation { border-color:var(--bad); }
+  .ev-rag,.ev-citation { border-color:#0e7490; } .ev-verify { border-color:var(--ok); }
+  .tag { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-right:6px; }
+  details summary { cursor:pointer; }
+  button, .btn { font:inherit; padding:7px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .btn-primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .btn-danger { background:#fff; color:var(--bad); border-color:#f0b4ae; }
+  input, select, textarea { font:inherit; padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  .alert-box { padding:10px 12px; border-radius:6px; background:#fde2e0; color:var(--bad); margin-bottom:12px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<header><span class="brand">OpsWarden</span><a href="/">Incidents</a><a href="/memory">Long-term memory</a>
+</header>
+<main>{% block body %}{% endblock %}</main>
+</body>
+</html>

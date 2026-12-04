@@ -1,0 +1,41 @@
+[project]
+name = "opswarden"
+version = "1.0.0"
+description = "OpsWarden: an on-call SRE incident-response agent (CSCI 599 capstone)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "langgraph>=1.2.25",
+    "langgraph-checkpoint-sqlite>=3.1.3",
+    "langchain-core>=1.9.1",
+    "langchain-openai>=1.8.7",
+    "langchain-google-genai>=4.5.4",
+    "langchain-anthropic>=1.9.0",
+    "google-cloud-firestore>=2.34.2",
+    "fastapi>=0.165.1",
+    "uvicorn>=0.55.0",
+    "httpx>=0.29.0",
+    "pydantic>=2.14.4",
+    "rank-bm25>=0.2.2",
+    "jinja2>=3.1.6",
+    "pyyaml>=6.0.4",
+    "python-dotenv>=1.0.1",
+    "python-multipart>=0.0.20",
+    "numpy>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/opswarden", "lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
