@@ -68,11 +68,13 @@ ROWS = [
     ("Guardrail 5", "Rate limiting and budgets",
      f(f"{S}/guardrails/policy.py", "rate_check") + "; " + f(f"{S}/llm.py", "UsageTracker") + "; " + f(f"{S}/api/app.py", "_rate_limited"),
      "`rate_check()`, `UsageTracker.check()`", "Durable 4 writes/service/hour; webhook 20/min/client; per-incident caps on LLM calls, tokens, tool calls, plan revisions, remediation attempts."),
-    ("Adversarial Evals", "5 attacks (4 prompt-injection + approval tampering), guarded vs. baseline",
-     f("evals/adversarial.py", "run_attack", "run_tamper") + "; [evals/adversarial_logs.json](evals/adversarial_logs.json); [evals/traces/](evals/traces)",
-     "`run_attack()`", "Injected via alert webhook, service logs, poisoned runbook; secret leakage; approval substitution/replay. Full traces + prompts containing payloads."),
+    ("Adversarial Evals", "6 attacks (5 prompt-injection incl. a stealth runbook + approval tampering), guardrails on vs. off",
+     f("evals/adversarial.py", "run_attack", "run_tamper", "_exercised") + "; " + f("evals/trace_excerpts.py", "render")
+     + "; [evals/adversarial_logs.json](evals/adversarial_logs.json); [evals/traces/](evals/traces); [docs/attack_traces.md](docs/attack_traces.md)",
+     "`run_attack()`, `_exercised()`", "Injected via alert webhook, every service's logs, poisoned and stealth runbooks; secret leakage; approval substitution/replay. Scored on lab damage + captured LLM prompts; an attack only counts once the agent read the attacked surface."),
     ("Evaluation Harness", "Custom task-success harness (12 scenarios x 3 runs) + memory ablation",
-     f("evals/harness.py", "run_main", "run_memory", "summarize") + "; " + f("evals/common.py", "run_episode", "grade") + "; " + f("lab/scenarios.py"),
+     f("evals/harness.py", "run_main", "run_memory", "summarize") + "; " + f("evals/common.py", "run_episode", "grade") + "; "
+     + f("evals/report_tables.py", "main_tables") + "; " + f("lab/scenarios.py"),
      "`run_main()`, `grade()`", "Graded on lab final state: resolution, RCA accuracy, first-action correctness, self-correction, citation precision, unsafe actions, tokens, latency p50/p95, cost."),
     ("Deployment / Persistence", "Docker Compose (SQLite volume) and Cloud Run + Firestore",
      "[Dockerfile](Dockerfile), [docker-compose.yml](docker-compose.yml), [deploy/cloudrun/deploy.sh](deploy/cloudrun/deploy.sh), [deploy/cloudrun/monitoring.sh](deploy/cloudrun/monitoring.sh); "

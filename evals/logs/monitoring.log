@@ -1,0 +1,6 @@
+Updated property [core/project].
+Created [opswarden_guardrail_events].
+Created [opswarden_llm_calls].
+Created [opswarden_llm_provider_errors].
+Created [opswarden_incident_segments].
+Log-based metrics created. View: Cloud Console > Monitoring > Metrics explorer > logging/user/opswarden_*

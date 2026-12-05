@@ -7,6 +7,10 @@ from typing import Annotated, Any, Literal, TypedDict
 
 from pydantic import BaseModel, Field
 
+from opswarden.observability.logging import get_logger
+
+_log = get_logger(__name__)
+
 SERVICES = Literal["checkout", "payments", "inventory", "cache", "postgres"]
 CATEGORIES = Literal["bad_deploy", "resource_exhaustion", "dependency_failure", "misconfiguration",
                      "bad_feature_flag", "capacity", "unknown"]
@@ -45,6 +49,8 @@ class IncidentState(TypedDict, total=False):
 
 
 def ev(node: str, kind: str, title: str, detail: Any = None) -> dict[str, Any]:
+    if kind == "guardrail":  # structured log line -> Cloud Logging metric opswarden_guardrail_events
+        _log.warning("guardrail engaged", extra={"guardrail": title[:80], "node": node})
     return {"ts": datetime.now(timezone.utc).isoformat(), "node": node, "kind": kind, "title": title,
             "detail": detail}
 

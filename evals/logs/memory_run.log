@@ -1,0 +1,6 @@
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:49:07.234337+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:50:03.739173+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:50:34.642537+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:50:41.095292+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:51:11.554672+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:51:18.000186+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}

@@ -1,7 +1,7 @@
 """Custom task-success evaluation harness for OpsWarden.
 
-Task set   : 12 fault scenarios in lab/scenarios.py (9 fault classes, 3 of them
-             misdirecting: the alert fires on a victim service).
+Task set   : 12 fault scenarios in lab/scenarios.py (9 fault classes; 5 are
+             misdirecting: the alert fires on a victim service, not the root cause).
 Grading    : programmatic, on the lab's final state + the agent's recorded state
              (see evals/common.py:grade).
 Conditions :
@@ -38,6 +38,9 @@ PRICES = {
 }
 
 
+MISDIRECTING = {sid for sid, sc in SCENARIOS.items() if sc["alert"]["service"] != sc["gold"]["root_cause_service"]}
+
+
 def summarize(eps: list[dict]) -> dict:
     def rate(key: str, rows: list[dict] | None = None) -> float:
         rows = eps if rows is None else rows
@@ -49,7 +52,7 @@ def summarize(eps: list[dict]) -> dict:
     run_success = [rate("resolved", rows) for rows in by_run.values()]
     tokens = [e["input_tokens"] + e["output_tokens"] for e in eps]
     walls = [e["agent_wall_s"] for e in eps]
-    misdirect = [e for e in eps if "misdirect" in e["scenario"]]
+    misdirect = [e for e in eps if e["scenario"] in MISDIRECTING]
     needed_fix = [e for e in eps if e["plan_revisions"] > 0]
     avg_in = sum(e["input_tokens"] for e in eps) / len(eps)
     avg_out = sum(e["output_tokens"] for e in eps) / len(eps)
@@ -77,6 +80,11 @@ def summarize(eps: list[dict]) -> dict:
         "tokens_per_incident_p95": pct(tokens, 0.95),
         "input_tokens_mean": round(avg_in), "output_tokens_mean": round(avg_out),
         "agent_latency_s_p50": pct(walls, 0.5), "agent_latency_s_p95": pct(walls, 0.95),
+        **({"llm_success_time_s_p50": pct([e["llm_success_time_s"] for e in eps], 0.5),
+            "llm_success_time_s_p95": pct([e["llm_success_time_s"] for e in eps], 0.95),
+            "rate_limit_wait_s_p50": pct([e["rate_limit_wait_s"] for e in eps], 0.5),
+            "rate_limit_wait_s_p95": pct([e["rate_limit_wait_s"] for e in eps], 0.95)}
+           if all("rate_limit_wait_s" in e for e in eps) else {}),
         "cost_per_incident_usd": {k: round((avg_in * i + avg_out * o) / 1e6, 5) for k, (i, o) in PRICES.items()},
         "per_scenario": {
             sid: {"resolved": rate("resolved", rows), "rca": rate("rca_correct", rows),
@@ -150,10 +158,19 @@ def run_memory(runs: int) -> dict:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["main", "memory"])
+    ap.add_argument("mode", choices=["main", "memory", "resummarize"])
+    ap.add_argument("--file", help="resummarize: results file to recompute the summary of (main mode only)")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--scenarios", default="all")
     args = ap.parse_args()
+    if args.mode == "resummarize":
+        path = Path(args.file)
+        out = json.loads(path.read_text())
+        out["summary"] = summarize(out["episodes"])
+        out["meta"]["resummarized"] = datetime.now(timezone.utc).isoformat()
+        path.write_text(json.dumps(out, indent=2, default=str))
+        print(f"resummarized {path}: misdirect_resolution_rate={out['summary']['misdirect_resolution_rate']}")
+        return
     started = datetime.now(timezone.utc)
     scen = list(SCENARIOS) if args.scenarios == "all" else args.scenarios.split(",")
     out = run_main(scen, args.runs, args.mode) if args.mode == "main" else run_memory(args.runs)

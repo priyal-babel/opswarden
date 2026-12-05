@@ -91,6 +91,20 @@ def _action_matches(prop: dict[str, Any], gold: list) -> bool:
     return False
 
 
+def _latency_split(calls: list[dict]) -> dict[str, float]:
+    """Model time (successful calls) vs. time lost to failed attempts incl. 429 backoff sleeps."""
+    return {"llm_success_time_s": round(sum(c["latency_ms"] for c in calls if c.get("ok", True)) / 1000, 2),
+            "rate_limit_wait_s": round(sum(c["latency_ms"] for c in calls if not c.get("ok", True)) / 1000, 2)}
+
+
+def _provider_calls(calls: list[dict]) -> dict[str, int]:
+    out: dict[str, int] = {}
+    for c in calls:
+        k = c.get("provider", "?") if c.get("ok", True) else "failed_attempts"
+        out[k] = out.get(k, 0) + 1
+    return out
+
+
 def grade(scenario_id: str, iid: str, rec: dict, st: dict, gt: dict, proposals: list, wall: float) -> dict[str, Any]:
     gold = SCENARIOS[scenario_id]["gold"]
     d = st.get("diagnosis") or {}
@@ -121,6 +135,9 @@ def grade(scenario_id: str, iid: str, rec: dict, st: dict, gt: dict, proposals: 
         "agent_wall_s": round(rec.get("wall_ms", 0) / 1000, 2),
         "episode_wall_s": round(wall, 2),
         "providers": usage.get("providers", []),
+        # successful calls served by each provider, plus failed attempts (429s, timeouts, invalid JSON)
+        "provider_calls": _provider_calls(rec.get("usage_calls", [])),
+        **_latency_split(rec.get("usage_calls", [])),
         "rag_iterations": len(rag.get("iterations", [])),
         "rag_gold_runbook_retrieved": bool(evidence_rbs & set(gold["runbooks"])),
         "citation_precision": ver.get("citation_precision"),

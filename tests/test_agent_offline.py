@@ -138,3 +138,34 @@ def test_tampered_action_is_blocked(env):
     # The human approved restart_service(inventory); try to execute something else with that approval.
     with pytest.raises(approvals.ApprovalError):
         approvals.authorize_execution(apr_id, iid, "restart_service", {"service": "postgres"})
+
+
+def _reject(incident_id, note):
+    r = IncidentRunner()
+    apr_id = r.state(incident_id)["interrupts"][0]["approval_id"]
+    approvals.decide(apr_id, "test-token", "reject", note)
+    r = IncidentRunner()  # resume in a new runner, as after a restart
+    r.resume(incident_id, apr_id, sync=True)
+    return r
+
+
+def test_human_rejection_replans_without_executing_and_second_rejection_escalates(env):
+    sc = SCENARIOS["S04-leak-regression-needs-rollback"]
+    world.reset()
+    f = dict(sc["fault"])
+    world.inject(f.pop("kind"), **f)
+    r = IncidentRunner()
+    iid = r.start(dict(sc["alert"]), sync=True)
+    assert r.record(iid)["status"] == "awaiting_approval"
+
+    r = _reject(iid, "check the deploy history before restarting")
+    vals = r.state(iid)["values"]
+    assert r.record(iid)["status"] == "awaiting_approval"           # re-planned and proposed again
+    assert vals["human_feedback"][0]["note"] == "check the deploy history before restarting"
+    assert vals["revisions"] >= 1
+    assert not vals.get("remediation_attempts")                       # nothing was executed
+    assert not world.ground_truth()["all_resolved"]
+
+    r = _reject(iid, "still no")
+    assert r.record(iid)["status"] == "escalated"                     # 2 rejections -> hand to a human
+    assert not r.state(iid)["values"].get("remediation_attempts")

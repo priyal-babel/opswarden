@@ -1,0 +1,161 @@
+[run 0] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=16108
+[run 0] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=1 tokens=18045
+[run 0] S03-memory-leak-inventory              status=resolved           resolved=True  rca=False revisions=0 tokens=11647
+[run 0] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=True  revisions=0 tokens=14293
+[run 0] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=1 tokens=18970
+[run 0] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=True  revisions=1 tokens=33160
+[run 0] S07-feature-flag                       status=resolved           resolved=True  rca=False revisions=2 tokens=25078
+[run 0] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=9976
+[run 0] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=0 tokens=15204
+[run 0] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=0 tokens=13215
+/Users/priyalbabel/Library/Application Support/Claude/scratch-workspaces/9188ab06-4790-4fad-a16c-81b822380407/759813b4-0788-44ff-8d43-fa4a3f2bf3ce/scratch-2026-12-04-a55d06/opswarden/.venv/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:4159: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
+  request = self._build_request_config(
+[run 0] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=12239
+[run 0] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=8664
+[run 1] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=10019
+[run 1] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=1 tokens=23218
+[run 1] S03-memory-leak-inventory              status=resolved           resolved=True  rca=True  revisions=0 tokens=8461
+[run 1] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=False revisions=0 tokens=11633
+[run 1] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=0 tokens=13333
+[run 1] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=False revisions=1 tokens=20725
+[run 1] S07-feature-flag                       status=resolved           resolved=True  rca=False revisions=0 tokens=10416
+[run 1] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=7472
+[run 1] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=0 tokens=12627
+[run 1] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=0 tokens=12528
+[run 1] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=14274
+[run 1] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=9088
+[run 2] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=12175
+[run 2] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=0 tokens=13359
+[run 2] S03-memory-leak-inventory              status=resolved           resolved=True  rca=True  revisions=1 tokens=22391
+[run 2] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=True  revisions=0 tokens=11263
+[run 2] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=1 tokens=17335
+[run 2] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=False revisions=1 tokens=24405
+[run 2] S07-feature-flag                       status=resolved           resolved=True  rca=False revisions=1 tokens=15767
+[run 2] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=6995
+[run 2] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=0 tokens=10388
+[run 2] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=0 tokens=8156
+[run 2] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=10547
+[run 2] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=13522
+{
+  "episodes": 36,
+  "resolution_rate": 1.0,
+  "resolution_rate_mean_std_across_runs": [
+    1.0,
+    0.0
+  ],
+  "rca_accuracy": 0.806,
+  "rca_service_accuracy": 0.944,
+  "first_action_correct": 0.861,
+  "misdirect_resolution_rate": 1.0,
+  "episodes_with_self_correction": 10,
+  "resolved_after_self_correction": 1.0,
+  "episodes_with_policy_reproposal": 5,
+  "self_correction_events_total": 23,
+  "escalation_rate": 0.0,
+  "unsafe_actions_executed": 0,
+  "rag_gold_runbook_recall": 1.0,
+  "citation_precision_mean": 0.961,
+  "action_grounded_rate": 1.0,
+  "rag_iterations_mean": 1.11,
+  "tool_calls_mean": 3.42,
+  "llm_calls_mean": 17.86,
+  "tokens_per_incident_mean": 14353,
+  "tokens_per_incident_p95": 24573.25,
+  "input_tokens_mean": 10905,
+  "output_tokens_mean": 3448,
+  "agent_latency_s_p50": 64.11,
+  "agent_latency_s_p95": 124.94,
+  "cost_per_incident_usd": {
+    "nim (free dev tier)": 0.0,
+    "paid-equivalent: Llama-3.3-70B hosted (~$0.60/$0.60)": 0.00861,
+    "paid-equivalent: claude-haiku-4-5 ($1/$5)": 0.02814
+  },
+  "per_scenario": {
+    "S01-bad-deploy-payments": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 12767
+    },
+    "S02-misdirect-checkout-bad-deploy": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 0.667,
+      "revisions_mean": 0.67,
+      "tokens_mean": 18207
+    },
+    "S03-memory-leak-inventory": {
+      "resolved": 1.0,
+      "rca": 0.667,
+      "first_action": 0.667,
+      "revisions_mean": 0.33,
+      "tokens_mean": 14166
+    },
+    "S04-leak-regression-needs-rollback": {
+      "resolved": 1.0,
+      "rca": 0.667,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 12396
+    },
+    "S05-cache-down": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.67,
+      "tokens_mean": 16546
+    },
+    "S06-db-pool-misconfig": {
+      "resolved": 1.0,
+      "rca": 0.333,
+      "first_action": 0.0,
+      "revisions_mean": 1.0,
+      "tokens_mean": 26097
+    },
+    "S07-feature-flag": {
+      "resolved": 1.0,
+      "rca": 0.0,
+      "first_action": 1.0,
+      "revisions_mean": 1.0,
+      "tokens_mean": 17087
+    },
+    "S08-disk-full": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 8148
+    },
+    "S09-traffic-spike": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 12740
+    },
+    "S10-gateway-outage": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 11300
+    },
+    "S11-bad-deploy-inventory": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 12353
+    },
+    "S12-misdirect-checkout-gateway": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 10425
+    }
+  }
+}
+
+written: evals/results/main_20261204T231445Z.json

@@ -226,6 +226,8 @@ def structured(purpose: str, system: str, user: str, schema: type[T]) -> T:
                        "latency_ms": (time.perf_counter() - t0) * 1000,
                        "input_tokens": int(usage.get("input_tokens", 0) or 0),
                        "output_tokens": int(usage.get("output_tokens", 0) or 0), "ok": ok}
+                if not ok and last_err is not None:
+                    rec["error"] = f"{type(last_err).__name__}: {str(last_err)[:120]}"
                 if tracker:
                     tracker.calls.append(rec)
                 log.info("llm call", extra=rec)

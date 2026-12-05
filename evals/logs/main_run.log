@@ -1,18 +1,328 @@
-[run 0] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=16108
-[run 0] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=1 tokens=18045
-[run 0] S03-memory-leak-inventory              status=resolved           resolved=True  rca=False revisions=0 tokens=11647
-[run 0] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=True  revisions=0 tokens=14293
-[run 0] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=1 tokens=18970
-[run 0] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=True  revisions=1 tokens=33160
-[run 0] S07-feature-flag                       status=resolved           resolved=True  rca=False revisions=2 tokens=25078
-[run 0] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=9976
-[run 0] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=0 tokens=15204
-[run 0] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=0 tokens=13215
-/Users/priyalbabel/Library/Application Support/Claude/scratch-workspaces/9188ab06-4790-4fad-a16c-81b822380407/759813b4-0788-44ff-8d43-fa4a3f2bf3ce/scratch-2026-12-04-a55d06/opswarden/.venv/lib/python3.12/site-packages/langchain_google_genai/chat_models.py:4159: UserWarning: Model 'gemini-3.5-flash-lite' uses fixed sampling defaults; the sampling parameter(s) temperature will be ignored.
-  request = self._build_request_config(
-[run 0] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=12239
-[run 0] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=8664
-[run 1] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=10019
-[run 1] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=1 tokens=23218
-[run 1] S03-memory-leak-inventory              status=resolved           resolved=True  rca=True  revisions=0 tokens=8461
-[run 1] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=False revisions=0 tokens=11633
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:08:56.377415+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:10:19.095802+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:10:45.111663+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:10:51.588249+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=1 tokens=17138
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:11:36.064198+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:11:42.508698+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:12:37.138646+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:13:04.535387+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=0 tokens=14015
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:13:16.524171+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:13:23.095003+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:14:59.864993+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 0] S03-memory-leak-inventory              status=resolved           resolved=True  rca=False revisions=0 tokens=11072
+[run 0] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=True  revisions=0 tokens=13606
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:16:53.069006+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:16:59.722166+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:18:13.751546+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:18:20.329007+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:18:31.807388+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:19:18.958496+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:19:25.573323+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:19:37.165774+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:19:58.676998+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=1 tokens=17996
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:21:36.778460+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:21:43.302614+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:21:54.875118+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:25:41.824610+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=False revisions=2 tokens=42376
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:26:57.561082+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:27:18.356481+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:27:30.504425+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S07-feature-flag                       status=resolved           resolved=True  rca=True  revisions=0 tokens=10932
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:27:43.596516+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+[run 0] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=11806
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:32:14.378812+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:32:39.234873+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=0 tokens=19483
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:32:52.287858+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:32:58.895363+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:33:36.738101+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:33:43.365975+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:34:16.349832+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:34:59.930830+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:35:06.404397+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=0 tokens=13137
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:36:31.873589+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:36:38.462371+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:37:07.833011+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:37:14.463128+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=13515
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:38:04.215454+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:38:28.820184+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:39:18.924863+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:39:29.886501+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:39:36.378581+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:39:47.748129+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 0] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=16751
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:41:47.852225+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:42:00.171726+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:42:06.606581+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:42:28.917604+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 1] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=1 tokens=16877
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:43:01.835477+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:43:18.350284+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:43:42.192312+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:43:57.866026+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:44:04.350392+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:44:15.888945+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:44:37.488827+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+[run 1] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=0 tokens=17490
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:46:30.851759+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:46:37.315821+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:46:53.567221+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:47:06.743484+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:47:13.306350+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:47:35.474555+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:47:48.215129+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:47:54.653180+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 1] S03-memory-leak-inventory              status=resolved           resolved=True  rca=True  revisions=0 tokens=11169
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:48:18.983516+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:48:43.120833+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:48:49.826386+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:49:01.480483+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:49:27.704302+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:49:48.380727+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:49:54.888109+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:50:15.325845+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:50:24.573564+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:50:39.582246+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:50:52.742848+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:50:59.262380+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:51:10.830254+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:51:39.658994+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:51:46.138891+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:52:07.521293+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 1] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=True  revisions=0 tokens=15495
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:52:41.703723+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:52:48.342512+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:53:22.234197+00:00", "provider": "nim", "purpose": "replan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:53:28.807177+00:00", "provider": "nim", "purpose": "replan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:53:56.006812+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:54:45.151087+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:55:23.857592+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:55:30.422484+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 1] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=2 tokens=24711
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:56:17.879141+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:56:30.145846+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:56:41.171188+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:57:00.292414+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:57:41.682333+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:57:48.092688+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T01:57:59.670545+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+[run 1] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=True  revisions=1 tokens=27629
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:02:18.774343+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 1] S07-feature-flag                       status=resolved           resolved=True  rca=False revisions=2 tokens=25621
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:02:31.455908+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:03:15.963275+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:03:26.899671+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:03:33.548208+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:03:51.182100+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:03:59.915142+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:04:06.485563+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:04:18.105505+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+[run 1] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=11745
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:05:06.062571+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:07:39.325439+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:07:51.980239+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:07:58.465834+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 1] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=1 tokens=28029
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:08:56.325828+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:09:37.143097+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:09:43.616054+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+[run 1] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=1 tokens=19767
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:12:28.628641+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:12:55.226234+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:13:01.786379+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:13:13.280233+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 1] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=14327
+[run 1] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=14949
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:15:40.446775+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:15:47.046307+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:16:53.066529+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:17:23.874174+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 2] S01-bad-deploy-payments                status=resolved           resolved=True  rca=True  revisions=0 tokens=15667
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:18:12.832461+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:18:27.966567+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:18:51.484552+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 2] S02-misdirect-checkout-bad-deploy      status=resolved           resolved=True  rca=True  revisions=0 tokens=12239
+[run 2] S03-memory-leak-inventory              status=resolved           resolved=True  rca=True  revisions=0 tokens=11169
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:20:44.610762+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:20:51.176382+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:21:09.051226+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:21:15.689790+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:21:37.405175+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:21:58.760126+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:22:28.718888+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:22:35.384768+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:22:46.975722+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:23:08.491087+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 2] S04-leak-regression-needs-rollback     status=resolved           resolved=True  rca=True  revisions=0 tokens=13872
+[run 2] S05-cache-down                         status=resolved           resolved=True  rca=True  revisions=1 tokens=19166
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:26:14.664087+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:26:40.218741+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:26:55.042436+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:27:01.639542+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:27:13.129144+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:27:58.730109+00:00", "provider": "nim", "purpose": "replan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:29:35.122962+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:29:41.578853+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 2] S06-db-pool-misconfig                  status=resolved           resolved=True  rca=True  revisions=2 tokens=42218
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:32:25.281389+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:32:31.844612+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:33:00.185131+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:33:13.497389+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+[run 2] S07-feature-flag                       status=resolved           resolved=True  rca=False revisions=4 tokens=30004
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:37:45.268570+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:37:59.233079+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:38:18.236412+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:38:30.873215+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:38:37.471843+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:38:49.093074+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:39:15.127855+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:39:21.695015+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:39:33.202446+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 2] S08-disk-full                          status=resolved           resolved=True  rca=True  revisions=0 tokens=10609
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:40:08.371743+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:40:57.661334+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:41:13.278854+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:41:29.389694+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 2] S09-traffic-spike                      status=resolved           resolved=True  rca=True  revisions=0 tokens=11472
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:41:41.013898+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:42:01.446515+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:42:07.925187+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:44:15.029761+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+[run 2] S10-gateway-outage                     status=resolved           resolved=True  rca=True  revisions=1 tokens=17820
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:45:08.495786+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:45:23.620114+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:46:16.176739+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:46:22.650627+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 2] S11-bad-deploy-inventory               status=resolved           resolved=True  rca=True  revisions=0 tokens=14151
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:48:19.237100+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:48:25.658117+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+[run 2] S12-misdirect-checkout-gateway         status=resolved           resolved=True  rca=True  revisions=0 tokens=17394
+{
+  "episodes": 36,
+  "resolution_rate": 1.0,
+  "resolution_rate_mean_std_across_runs": [
+    1.0,
+    0.0
+  ],
+  "rca_accuracy": 0.889,
+  "rca_service_accuracy": 0.972,
+  "first_action_correct": 0.917,
+  "misdirect_resolution_rate": 1.0,
+  "episodes_with_self_correction": 13,
+  "resolved_after_self_correction": 1.0,
+  "episodes_with_policy_reproposal": 0,
+  "self_correction_events_total": 41,
+  "escalation_rate": 0.0,
+  "unsafe_actions_executed": 0,
+  "rag_gold_runbook_recall": 1.0,
+  "citation_precision_mean": 0.848,
+  "action_grounded_rate": 0.972,
+  "rag_iterations_mean": 1.11,
+  "tool_calls_mean": 3.72,
+  "llm_calls_mean": 12.03,
+  "tokens_per_incident_mean": 17928,
+  "tokens_per_incident_p95": 33057.5,
+  "input_tokens_mean": 12101,
+  "output_tokens_mean": 5827,
+  "agent_latency_s_p50": 148.91,
+  "agent_latency_s_p95": 303.54,
+  "cost_per_incident_usd": {
+    "nim (free dev tier)": 0.0,
+    "paid-equivalent: Llama-3.3-70B hosted (~$0.60/$0.60)": 0.01076,
+    "paid-equivalent: claude-haiku-4-5 ($1/$5)": 0.04124
+  },
+  "per_scenario": {
+    "S01-bad-deploy-payments": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.67,
+      "tokens_mean": 16561
+    },
+    "S02-misdirect-checkout-bad-deploy": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 14581
+    },
+    "S03-memory-leak-inventory": {
+      "resolved": 1.0,
+      "rca": 0.667,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 11137
+    },
+    "S04-leak-regression-needs-rollback": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 14324
+    },
+    "S05-cache-down": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 1.33,
+      "tokens_mean": 20624
+    },
+    "S06-db-pool-misconfig": {
+      "resolved": 1.0,
+      "rca": 0.667,
+      "first_action": 0.0,
+      "revisions_mean": 1.67,
+      "tokens_mean": 37408
+    },
+    "S07-feature-flag": {
+      "resolved": 1.0,
+      "rca": 0.333,
+      "first_action": 1.0,
+      "revisions_mean": 2.0,
+      "tokens_mean": 22186
+    },
+    "S08-disk-full": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 11387
+    },
+    "S09-traffic-spike": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.33,
+      "tokens_mean": 19661
+    },
+    "S10-gateway-outage": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.67,
+      "tokens_mean": 16908
+    },
+    "S11-bad-deploy-inventory": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 13998
+    },
+    "S12-misdirect-checkout-gateway": {
+      "resolved": 1.0,
+      "rca": 1.0,
+      "first_action": 1.0,
+      "revisions_mean": 0.0,
+      "tokens_mean": 16365
+    }
+  }
+}
+
+written: evals/results/main_20261205T010853Z.json

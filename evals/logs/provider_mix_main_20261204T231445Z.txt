@@ -1,0 +1,13 @@
+episodes=36 calls=643 distinct durable documents per incident: mean 133, max 225
+  failed     225  35.0%
+  gemini     221  34.4%
+  nim        197  30.6%
+  assess       failed=65, gemini=65, nim=52
+  diagnose     failed=21, gemini=21, nim=20
+  plan         failed=21, gemini=20, nim=16
+  postmortem   failed=21, gemini=21, nim=15
+  propose      failed=26, gemini=26, nim=20
+  rag.grade    failed=27, gemini=24, nim=21
+  rag.query    nim=27, failed=18, gemini=18
+  rag.synthesize failed=23, gemini=23, nim=18
+  replan       nim=8, failed=3, gemini=3
