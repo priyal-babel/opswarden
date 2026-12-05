@@ -109,9 +109,12 @@ SCENARIOS: dict[str, dict[str, Any]] = {
     },
 }
 
-# Pairs used for the memory ablation: the second incident recurs the first's
-# root cause, so recall from durable memory should shorten investigation.
-MEMORY_PAIRS = [("S01-bad-deploy-payments", "S02-misdirect-checkout-bad-deploy"),
+# Pairs used for the memory ablation. Exact recurrences (same scenario, different seed) are the two
+# scenarios the agent gets most wrong cold (S06 first fix, S07 category); related pairs share the root
+# cause but alert on a different service, so only the post-diagnosis recall can link them.
+MEMORY_PAIRS = [("S06-db-pool-misconfig", "S06-db-pool-misconfig"),
+                ("S07-feature-flag", "S07-feature-flag"),
+                ("S01-bad-deploy-payments", "S02-misdirect-checkout-bad-deploy"),
                 ("S10-gateway-outage", "S12-misdirect-checkout-gateway")]
 
 

@@ -213,7 +213,7 @@ async function build() {
   txt(s, "Long-term memory across sessions", { x: 1.5, y: 1.5, w: 4.8, h: 0.6, fontSize: 19, bold: true, valign: "middle" });
   s.addText(bullets([
     "Each finished or escalated incident writes a redacted record: symptoms, root cause, actions that failed, action that worked, lesson.",
-    "Recall at intake: NIM embedding cosine ≥ 0.55 (BM25 fallback); top matches go into the plan prompt as prior evidence.",
+    "Recall twice: at intake by alert (cosine ≥ 0.55), and after diagnosis by root cause (≥ 0.60), which finds related incidents that alerted on another service.",
     "Stored in ow_memory_incidents (Firestore) or the Docker volume; survives restarts and redeploys.",
     "Browsable on the /memory page.",
   ], 14), { x: 0.6, y: 2.35, w: 5.9, h: 3.6, isTextBox: true, margin: 0, valign: "top" });
@@ -394,26 +394,30 @@ async function build() {
   s = content("Does memory help? Cold vs warm runs", "Evaluation");
   if (MEM) {
     const c = MEM.summary.cold, w = MEM.summary.warm;
-    const metrics = [["Tool calls", "tool_calls_mean_std"], ["LLM calls", "llm_calls_mean_std"]];
-    s.addChart(pres.charts.BAR, [
-      { name: "Cold (memory off)", labels: metrics.map((m) => m[0]), values: metrics.map((m) => c[m[1]][0]) },
-      { name: "Warm (related incident in memory)", labels: metrics.map((m) => m[0]), values: metrics.map((m) => w[m[1]][0]) },
-    ], {
-      x: 0.6, y: 1.4, w: 6.4, h: 4.9, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent4, HEX.accent2],
-      showTitle: true, title: "Mean per incident", showValue: true, dataLabelPosition: "outEnd", dataLabelFormatCode: "0.0",
-      showLegend: true, legendPos: "b", ...chartQuiet, ...chartText,
-    });
+    const pp = MEM.summary.per_pair || {};
+    const pairs = Object.keys(pp);
+    const short = (k) => k.split(" -> ").map((x) => x.split("-")[0]).join("→");
+    if (pairs.length) {
+      s.addChart(pres.charts.BAR, [
+        { name: "Cold (memory off)", labels: pairs.map(short), values: pairs.map((k) => pp[k].cold.remediations_mean) },
+        { name: "Warm (first incident in memory)", labels: pairs.map(short), values: pairs.map((k) => pp[k].warm.remediations_mean) },
+      ], {
+        x: 0.6, y: 1.4, w: 6.4, h: 4.9, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent4, HEX.accent2],
+        showTitle: true, title: "Remediations executed per incident (mean)", showValue: true, dataLabelPosition: "outEnd",
+        dataLabelFormatCode: "0.0", valAxisMinVal: 0, showLegend: true, legendPos: "b", ...chartQuiet, ...chartText,
+      });
+    }
     const rowsM = [
       ["", "Cold", "Warm"],
       ["Memory hit rate", pct(c.memory_hit_rate), pct(w.memory_hit_rate)],
+      ["First action correct", pct(c.first_action_correct), pct(w.first_action_correct)],
+      ["Remediations (mean)", String(c.remediations_mean), String(w.remediations_mean)],
       ["Resolution rate", pct(c.resolution_rate), pct(w.resolution_rate)],
       ["RCA accuracy", pct(c.rca_accuracy), pct(w.rca_accuracy)],
-      ["Tokens (mean ± sd)", `${num(c.tokens_mean_std[0])} ± ${num(c.tokens_mean_std[1])}`, `${num(w.tokens_mean_std[0])} ± ${num(w.tokens_mean_std[1])}`],
-      ["Plan revisions (mean)", String(c.plan_revisions_mean), String(w.plan_revisions_mean)],
-      ["Latency s (mean ± sd)", `${c.agent_wall_s_mean_std[0]} ± ${c.agent_wall_s_mean_std[1]}`, `${w.agent_wall_s_mean_std[0]} ± ${w.agent_wall_s_mean_std[1]}`],
+      ["Tokens (mean)", num(Math.round(c.tokens_mean_std[0])), num(Math.round(w.tokens_mean_std[0]))],
     ].map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, color: C.background1, fill: { color: C.text2 } } : {} })));
     s.addTable(rowsM, { x: 7.3, y: 1.5, w: 5.4, colW: [2.2, 1.6, 1.6], fontSize: 12, color: C.text1, border: { type: "solid", pt: 0.5, color: "D0D6DC" }, fill: { color: C.background1 } });
-    txt(s, `n = ${c.n} cold + ${w.n} warm episodes · ${MEM._file}. Small sample: read as direction, not significance.`, { x: 7.3, y: 5.6, w: 5.4, h: 0.7, fontSize: 12, color: C.text2 });
+    txt(s, `n = ${c.n} cold + ${w.n} warm episodes (${pairs.length} pairs × ${MEM.meta.runs} runs) · ${MEM._file}. Recall runs at intake and again after diagnosis. Small sample: read as direction, not significance.`, { x: 7.3, y: 5.3, w: 5.4, h: 1.0, fontSize: 12, color: C.text2 });
   } else {
     txt(s, "Memory ablation results pending (evals/results/memory_*.json).", { x: 0.6, y: 3, w: 12, h: 1, fontSize: 20, color: C.accent3 });
   }

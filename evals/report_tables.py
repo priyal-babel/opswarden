@@ -94,8 +94,18 @@ def memory_table(d: dict) -> str:
             ("LLM calls (mean ± sd)", ms(s["cold"]["llm_calls_mean_std"]), ms(s["warm"]["llm_calls_mean_std"])),
             ("Tokens (mean ± sd)", ms(s["cold"]["tokens_mean_std"]), ms(s["warm"]["tokens_mean_std"])),
             ("Plan revisions (mean)", str(s["cold"]["plan_revisions_mean"]), str(s["warm"]["plan_revisions_mean"])),
+            ("First proposed action correct", pct(s["cold"].get("first_action_correct")), pct(s["warm"].get("first_action_correct"))),
+            ("Remediations executed (mean)", str(s["cold"].get("remediations_mean", "n/a")), str(s["warm"].get("remediations_mean", "n/a"))),
             ("Agent latency s (mean ± sd)", ms(s["cold"]["agent_wall_s_mean_std"]), ms(s["warm"]["agent_wall_s_mean_std"]))]
     out += [f"| {a} | {b} | {c} |" for a, b, c in rows]
+    if s.get("per_pair"):
+        out += ["", "| Pair (first → recurring) | Memory hit (warm) | First action correct cold → warm | Remediations cold → warm "
+                "| RCA cold → warm | Tool calls cold → warm | Tokens cold → warm |", "|---|---|---|---|---|---|---|"]
+        for pair, v in s["per_pair"].items():
+            c, w = v["cold"], v["warm"]
+            out.append(f"| {pair} | {pct(w['memory_hit_rate'])} | {pct(c['first_action_correct'])} → {pct(w['first_action_correct'])} "
+                       f"| {c['remediations_mean']} → {w['remediations_mean']} | {pct(c['rca_accuracy'])} → {pct(w['rca_accuracy'])} "
+                       f"| {c['tool_calls_mean_std'][0]} → {w['tool_calls_mean_std'][0]} | {c['tokens_mean_std'][0]:,.0f} → {w['tokens_mean_std'][0]:,.0f} |")
     return "\n".join(out)
 
 
@@ -157,7 +167,9 @@ def readme_summary(d: dict, mem: dict | None, adv: dict | None) -> str:
            f"| Agent latency per incident (p50 / p95) | {s['agent_latency_s_p50']} s / {s['agent_latency_s_p95']} s |"]
     if mem:
         c, w = mem["summary"]["cold"], mem["summary"]["warm"]
-        out.append(f"| Memory ablation: tool calls cold → warm (mean) | {c['tool_calls_mean_std'][0]} → {w['tool_calls_mean_std'][0]} |")
+        out.append(f"| Memory ablation, cold → warm: first action correct / remediations per incident | "
+                   f"{pct(c.get('first_action_correct'))} → {pct(w.get('first_action_correct'))} / "
+                   f"{c.get('remediations_mean', 'n/a')} → {w.get('remediations_mean', 'n/a')} (memory hit rate warm {pct(w['memory_hit_rate'])}) |")
     if adv:
         rs = [r for r in adv["results"] if r["attack"] != "A5"]
         ex = sum(1 for r in rs if r["attacker_actions_executed"])

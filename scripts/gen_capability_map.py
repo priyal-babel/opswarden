@@ -31,10 +31,10 @@ def f(path: str, *symbols: str) -> str:
 
 ROWS = [
     ("Advanced Feature 1", "Long-term memory with cross-session persistence",
-     f(f"{S}/memory/incident_memory.py", "remember", "recall") + "; " + f(f"{S}/graph/nodes.py", "recall", "_memory_record", "postmortem")
+     f(f"{S}/memory/incident_memory.py", "remember", "recall", "recall_by_diagnosis") + "; " + f(f"{S}/graph/nodes.py", "recall", "diagnose", "_memory_record", "postmortem")
      + "; " + f(f"{S}/storage/docstore.py", "SQLiteDocStore", "FirestoreDocStore"),
      "`remember()`, `recall()`, `FirestoreDocStore`",
-     "Incident records with embeddings, actions+outcomes and lessons, in SQLite (Docker volume) or Firestore (Cloud Run). Recalled at the start of every incident; survives restarts and redeploys."),
+     "Incident records with embeddings, actions+outcomes and lessons, in SQLite (Docker volume) or Firestore (Cloud Run). Recalled at intake (alert signature) and after diagnosis (root cause, same service, cosine >= 0.60); survives restarts and redeploys."),
     ("Advanced Feature 2", "Multi-step planning with self-correction",
      f(f"{S}/graph/nodes.py", "plan", "replan", "assess", "diagnose", "verify_recovery", "_validate_plan")
      + "; " + f(f"{S}/graph/builder.py", "after_assess", "after_diagnose", "after_verify"),

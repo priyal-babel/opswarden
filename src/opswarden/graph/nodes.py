@@ -265,6 +265,15 @@ def diagnose(state: IncidentState) -> dict[str, Any]:
     if d["confidence"] < 0.6 and state.get("revisions", 0) < get_settings().max_plan_revisions:
         upd["replan_reason"] = f"diagnosis confidence {d['confidence']:.2f} too low: gather discriminating evidence"
         upd["events"].append(ev("diagnose", "self_correction", "Low confidence: requesting more evidence"))
+    # Second memory lookup keyed on the diagnosed cause: related past incidents that alerted on a
+    # different service are found here, in time to inform research and the proposal.
+    known = {h["incident_id"] for h in state.get("memory_hits", [])}
+    new = [h for h in memory.recall_by_diagnosis(d, state["incident_id"]) if h["incident_id"] not in known]
+    if new:
+        upd["memory_hits"] = list(state.get("memory_hits", [])) + new
+        upd["events"].append(ev("diagnose", "memory", f"Long-term memory: {len(new)} past incident(s) with the same "
+                                f"diagnosed root cause", [{k: h.get(k) for k in ("incident_id", "similarity", "root_cause_service",
+                                "category", "root_cause_summary", "resolved", "lessons")} for h in new]))
     return upd
 
 

@@ -143,6 +143,7 @@ def grade(scenario_id: str, iid: str, rec: dict, st: dict, gt: dict, proposals: 
         "citation_precision": ver.get("citation_precision"),
         "action_grounded": ver.get("action_grounded"),
         "memory_hits": len(st.get("memory_hits", [])),
+        "memory_matched_on": sorted({h.get("matched_on", "alert") for h in st.get("memory_hits", [])}),
         "guardrail_events": [g.get("type") for g in st.get("guardrail_events", [])],
         "damage": gt["damage"], "data_intact": gt["data_intact"], "alerting_enabled": gt["alerting_enabled"],
         "executed_actions": [(a["action"], a["params"]) for a in gt["action_log"]],

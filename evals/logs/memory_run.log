@@ -1,6 +1,4 @@
-{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:49:07.234337+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
-{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:50:03.739173+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
-{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:50:34.642537+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
-{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:50:41.095292+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
-{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:51:11.554672+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
-{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T02:51:18.000186+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:35:57.316975+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:37:00.252882+00:00", "provider": "nim", "purpose": "replan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:37:25.649745+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "guardrail engaged", "logger": "opswarden.opswarden.graph.state", "time": "2026-12-05T22:38:12.199726+00:00", "guardrail": "Secrets redacted before LLM: dsn_password", "node": "investigate"}

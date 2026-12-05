@@ -1,0 +1,14 @@
+[run 0] cold S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=10 wall=110.22s
+[run 0] warm S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=11 wall=144.92s
+[run 0] cold S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=11 wall=144.16s
+[run 0] warm S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 tool_calls=3 llm_calls=10 wall=145.86s
+[run 1] cold S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=10 wall=144.03s
+[run 1] warm S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=10 wall=89.97s
+[run 1] cold S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 tool_calls=1 llm_calls=8 wall=70.23s
+[run 1] warm S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=12 wall=134.28s
+[run 2] cold S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 tool_calls=3 llm_calls=10 wall=204.96s
+[run 2] warm S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=11 wall=129.13s
+[run 2] cold S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 tool_calls=3 llm_calls=10 wall=139.93s
+[run 2] warm S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 tool_calls=4 llm_calls=11 wall=121.66s
+written: evals/results/memory_20261205T024904Z.json
+(per-episode result lines only; JSON-log lines of this run were not kept)

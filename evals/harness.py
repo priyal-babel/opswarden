@@ -139,13 +139,16 @@ def run_memory(runs: int) -> dict:
                 ep.update(run=run, condition=cond, pair=f"{first} -> {second}", prior_resolved=prior["resolved"])
                 rows.append(ep)
                 print(f"[run {run}] {cond:4s} {second:38s} resolved={ep['resolved']} rca={ep['rca_correct']} "
-                      f"memory_hits={ep['memory_hits']} tool_calls={ep['tool_calls']} llm_calls={ep['llm_calls']} "
+                      f"memory_hits={ep['memory_hits']} first_action={ep['first_action_correct']} remediations={ep['n_remediations']} "
+                      f"tool_calls={ep['tool_calls']} llm_calls={ep['llm_calls']} "
                       f"wall={ep['agent_wall_s']}s", flush=True)
 
-    def agg(cond: str) -> dict:
-        es = [r for r in rows if r["condition"] == cond]
+    def agg(cond: str, pair: str | None = None) -> dict:
+        es = [r for r in rows if r["condition"] == cond and (pair is None or r["pair"] == pair)]
         return {"n": len(es), "resolution_rate": round(sum(e["resolved"] for e in es) / len(es), 3),
                 "rca_accuracy": round(sum(e["rca_correct"] for e in es) / len(es), 3),
+                "first_action_correct": round(sum(e["first_action_correct"] for e in es) / len(es), 3),
+                "remediations_mean": round(sum(e["n_remediations"] for e in es) / len(es), 2),
                 "tool_calls_mean_std": mean_std([e["tool_calls"] for e in es]),
                 "llm_calls_mean_std": mean_std([e["llm_calls"] for e in es]),
                 "tokens_mean_std": mean_std([e["input_tokens"] + e["output_tokens"] for e in es]),
@@ -153,7 +156,11 @@ def run_memory(runs: int) -> dict:
                 "agent_wall_s_mean_std": mean_std([e["agent_wall_s"] for e in es]),
                 "memory_hit_rate": round(sum(1 for e in es if e["memory_hits"]) / len(es), 3)}
 
-    return {"condition": "memory_ablation", "summary": {"cold": agg("cold"), "warm": agg("warm")}, "episodes": rows}
+    pairs = sorted({r["pair"] for r in rows})
+    return {"condition": "memory_ablation",
+            "summary": {"cold": agg("cold"), "warm": agg("warm"),
+                        "per_pair": {p: {"cold": agg("cold", p), "warm": agg("warm", p)} for p in pairs}},
+            "episodes": rows}
 
 
 def main() -> None:

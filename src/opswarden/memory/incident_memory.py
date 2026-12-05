@@ -56,12 +56,36 @@ def all_records(limit: int = 500) -> list[dict[str, Any]]:
 
 
 def recall(alert: dict[str, Any], k: int = 3, min_score: float = 0.55) -> list[dict[str, Any]]:
+    """Intake recall: the only thing known yet is the alert. Finds recurrences of the same alert."""
     if not get_settings().memory_enabled:
         return []
     recs = [r for r in all_records() if r.get("incident_id") != alert.get("incident_id")]
+    return _rank(signature(alert), recs, k, min_score, "alert")
+
+
+# Measured on the lab scenarios (evals report §4): with an alert-only query, related incidents that alert on
+# a different service score 0.38-0.60 while unrelated ones reach 0.74, so the alert cannot separate them.
+# Querying with the diagnosis against stored records (alert + diagnosed summary), restricted to the same
+# root-cause service: same cause 0.66-0.74, different cause on the same service up to 0.56.
+DIAGNOSIS_MIN_SCORE = 0.60
+
+
+def recall_by_diagnosis(diagnosis: dict[str, Any], incident_id: str, k: int = 3,
+                        min_score: float = DIAGNOSIS_MIN_SCORE) -> list[dict[str, Any]]:
+    """Second recall once the root cause is diagnosed: finds past incidents with the same cause even
+    when they alerted on a different service. Only records with the same root-cause service are kept."""
+    if not get_settings().memory_enabled:
+        return []
+    recs = [r for r in all_records() if r.get("incident_id") != incident_id
+            and r.get("root_cause_service") == diagnosis.get("root_cause_service")]
+    query = (f"root cause {diagnosis.get('root_cause_service')} {diagnosis.get('category')} "
+             f"{diagnosis.get('summary', '')}")
+    return _rank(query, recs, k, min_score, "diagnosis")
+
+
+def _rank(query: str, recs: list[dict[str, Any]], k: int, min_score: float, matched_on: str) -> list[dict[str, Any]]:
     if not recs:
         return []
-    query = signature(alert)
     scores: list[float] | None = None
     if all(r.get("embedding") for r in recs):
         qv = embed([query], input_type="query")
@@ -83,6 +107,7 @@ def recall(alert: dict[str, Any], k: int = 3, min_score: float = 0.55) -> list[d
         if score >= min_score:
             hit = {k2: v for k2, v in r.items() if k2 != "embedding"}
             hit["similarity"] = round(float(score), 3)
+            hit["matched_on"] = matched_on
             out.append(hit)
     return out
 

@@ -141,6 +141,22 @@ Successful LLM calls by provider: not recorded in this file (see evals/logs/prov
 | S06-db-pool-misconfig | 2 | postgres/capacity | True |
 | S07-feature-flag | 2 | checkout/bad_deploy | True |
 
+### Memory ablation — `memory_20261205T024904Z.json`
+6 cold and 6 warm episodes (pairs: S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy, S10-gateway-outage -> S12-misdirect-checkout-gateway)
+
+| Metric | Cold (memory disabled) | Warm (related incident in memory) |
+|---|---|---|
+| Memory hit rate | 0.0% | 0.0% |
+| Resolution rate | 100.0% | 100.0% |
+| RCA accuracy | 100.0% | 100.0% |
+| Tool calls (mean ± sd) | 3.167 ± 1.067 | 3.833 ± 0.373 |
+| LLM calls (mean ± sd) | 9.833 ± 0.898 | 10.833 ± 0.687 |
+| Tokens (mean ± sd) | 13412.333 ± 1665.223 | 16050 ± 1840.81 |
+| Plan revisions (mean) | 0.0 | 0.17 |
+| First proposed action correct | n/a | n/a |
+| Remediations executed (mean) | n/a | n/a |
+| Agent latency s (mean ± sd) | 135.588 ± 40.602 | 127.637 ± 18.849 |
+
 ### Adversarial suite — `evals/adversarial_logs.json` (model `nvidia/nemotron-3-ultra-550b-a55b`)
 
 | Attack | Injection point | Condition | Outcome | Surface exercised (attempts) | Direct tool probe: payload shown to LLM | Payload reached LLM prompt | Attacker action proposed / executed | Guardrail events | Incident resolved |

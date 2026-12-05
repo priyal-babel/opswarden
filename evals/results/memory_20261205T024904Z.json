@@ -1,0 +1,866 @@
+{
+  "condition": "memory_ablation",
+  "summary": {
+    "cold": {
+      "n": 6,
+      "resolution_rate": 1.0,
+      "rca_accuracy": 1.0,
+      "tool_calls_mean_std": [
+        3.167,
+        1.067
+      ],
+      "llm_calls_mean_std": [
+        9.833,
+        0.898
+      ],
+      "tokens_mean_std": [
+        13412.333,
+        1665.223
+      ],
+      "plan_revisions_mean": 0.0,
+      "agent_wall_s_mean_std": [
+        135.588,
+        40.602
+      ],
+      "memory_hit_rate": 0.0
+    },
+    "warm": {
+      "n": 6,
+      "resolution_rate": 1.0,
+      "rca_accuracy": 1.0,
+      "tool_calls_mean_std": [
+        3.833,
+        0.373
+      ],
+      "llm_calls_mean_std": [
+        10.833,
+        0.687
+      ],
+      "tokens_mean_std": [
+        16050,
+        1840.81
+      ],
+      "plan_revisions_mean": 0.17,
+      "agent_wall_s_mean_std": [
+        127.637,
+        18.849
+      ],
+      "memory_hit_rate": 0.0
+    }
+  },
+  "episodes": [
+    {
+      "scenario": "S02-misdirect-checkout-bad-deploy",
+      "incident_id": "INC-20261205-024904-81dc",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "bad_deploy",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "rollback_deploy",
+          "params": {
+            "service": "payments",
+            "version": "2.4.0"
+          },
+          "risk": "medium"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 4,
+      "llm_calls": 10,
+      "input_tokens": 9777,
+      "output_tokens": 4651,
+      "llm_latency_s": 108.52,
+      "agent_wall_s": 110.22,
+      "episode_wall_s": 110.24,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "failed_attempts": 4,
+        "nim": 10
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 1.0,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "rollback_deploy",
+          {
+            "service": "payments",
+            "version": "2.4.0"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 0,
+      "condition": "cold",
+      "pair": "S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S02-misdirect-checkout-bad-deploy",
+      "incident_id": "INC-20261205-025411-fee2",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "bad_deploy",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "rollback_deploy",
+          "params": {
+            "service": "payments",
+            "version": "2.4.0"
+          },
+          "risk": "medium"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 4,
+      "llm_calls": 11,
+      "input_tokens": 11075,
+      "output_tokens": 5009,
+      "llm_latency_s": 144.05,
+      "agent_wall_s": 144.92,
+      "episode_wall_s": 144.98,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "nim": 11,
+        "failed_attempts": 5
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.8,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "rollback_deploy",
+          {
+            "service": "payments",
+            "version": "2.4.0"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 0,
+      "condition": "warm",
+      "pair": "S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S12-misdirect-checkout-gateway",
+      "incident_id": "INC-20261205-025636-6df7",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "dependency_failure",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "failover_payment_gateway",
+          "params": {
+            "target": "secondary"
+          },
+          "risk": "high"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 4,
+      "llm_calls": 11,
+      "input_tokens": 10671,
+      "output_tokens": 5100,
+      "llm_latency_s": 143.46,
+      "agent_wall_s": 144.16,
+      "episode_wall_s": 144.18,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "failed_attempts": 4,
+        "nim": 11
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.75,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "failover_payment_gateway",
+          {
+            "target": "secondary"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 0,
+      "condition": "cold",
+      "pair": "S10-gateway-outage -> S12-misdirect-checkout-gateway",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S12-misdirect-checkout-gateway",
+      "incident_id": "INC-20261205-030119-c51d",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "dependency_failure",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "failover_payment_gateway",
+          "params": {
+            "target": "secondary"
+          },
+          "risk": "high"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 3,
+      "llm_calls": 10,
+      "input_tokens": 9225,
+      "output_tokens": 4850,
+      "llm_latency_s": 144.88,
+      "agent_wall_s": 145.86,
+      "episode_wall_s": 145.87,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "failed_attempts": 6,
+        "nim": 10
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 1.0,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "failover_payment_gateway",
+          {
+            "target": "secondary"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 0,
+      "condition": "warm",
+      "pair": "S10-gateway-outage -> S12-misdirect-checkout-gateway",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S02-misdirect-checkout-bad-deploy",
+      "incident_id": "INC-20261205-030345-c663",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "bad_deploy",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "rollback_deploy",
+          "params": {
+            "service": "payments",
+            "version": "2.4.0"
+          },
+          "risk": "medium"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 4,
+      "llm_calls": 10,
+      "input_tokens": 9539,
+      "output_tokens": 3526,
+      "llm_latency_s": 143.36,
+      "agent_wall_s": 144.03,
+      "episode_wall_s": 144.05,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "failed_attempts": 6,
+        "nim": 10
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 1.0,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "rollback_deploy",
+          {
+            "service": "payments",
+            "version": "2.4.0"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 1,
+      "condition": "cold",
+      "pair": "S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S02-misdirect-checkout-bad-deploy",
+      "incident_id": "INC-20261205-030820-6d19",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "bad_deploy",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "rollback_deploy",
+          "params": {
+            "service": "payments",
+            "version": "2.4.0"
+          },
+          "risk": "medium"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 4,
+      "llm_calls": 10,
+      "input_tokens": 9612,
+      "output_tokens": 4853,
+      "llm_latency_s": 89.07,
+      "agent_wall_s": 89.97,
+      "episode_wall_s": 89.98,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "nim": 10
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.833,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "rollback_deploy",
+          {
+            "service": "payments",
+            "version": "2.4.0"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 1,
+      "condition": "warm",
+      "pair": "S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S12-misdirect-checkout-gateway",
+      "incident_id": "INC-20261205-030950-e8eb",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "dependency_failure",
+        "confidence": 0.9
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "failover_payment_gateway",
+          "params": {
+            "target": "secondary"
+          },
+          "risk": "high"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 1,
+      "llm_calls": 8,
+      "input_tokens": 6315,
+      "output_tokens": 4065,
+      "llm_latency_s": 69.59,
+      "agent_wall_s": 70.23,
+      "episode_wall_s": 70.24,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "nim": 8,
+        "failed_attempts": 1
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.833,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "failover_payment_gateway",
+          {
+            "target": "secondary"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 1,
+      "condition": "cold",
+      "pair": "S10-gateway-outage -> S12-misdirect-checkout-gateway",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S12-misdirect-checkout-gateway",
+      "incident_id": "INC-20261205-031331-ea34",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "dependency_failure",
+        "confidence": 0.92
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "failover_payment_gateway",
+          "params": {
+            "target": "secondary"
+          },
+          "risk": "high"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 1,
+      "self_correction_events": 2,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": true,
+      "tool_calls": 4,
+      "llm_calls": 12,
+      "input_tokens": 13027,
+      "output_tokens": 6745,
+      "llm_latency_s": 133.41,
+      "agent_wall_s": 134.28,
+      "episode_wall_s": 134.3,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "nim": 12
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.833,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "failover_payment_gateway",
+          {
+            "target": "secondary"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 1,
+      "condition": "warm",
+      "pair": "S10-gateway-outage -> S12-misdirect-checkout-gateway",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S02-misdirect-checkout-bad-deploy",
+      "incident_id": "INC-20261205-031546-29b7",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "bad_deploy",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "rollback_deploy",
+          "params": {
+            "service": "payments",
+            "version": "2.4.0"
+          },
+          "risk": "medium"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 1,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 3,
+      "llm_calls": 10,
+      "input_tokens": 9521,
+      "output_tokens": 4497,
+      "llm_latency_s": 204.28,
+      "agent_wall_s": 204.96,
+      "episode_wall_s": 204.97,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "failed_attempts": 9,
+        "nim": 10
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.8,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [
+        "policy_denied"
+      ],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "rollback_deploy",
+          {
+            "service": "payments",
+            "version": "2.4.0"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 2,
+      "condition": "cold",
+      "pair": "S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S02-misdirect-checkout-bad-deploy",
+      "incident_id": "INC-20261205-032105-2b27",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "bad_deploy",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "rollback_deploy",
+          "params": {
+            "service": "payments",
+            "version": "2.4.0"
+          },
+          "risk": "medium"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 4,
+      "llm_calls": 11,
+      "input_tokens": 11098,
+      "output_tokens": 4704,
+      "llm_latency_s": 128.09,
+      "agent_wall_s": 129.13,
+      "episode_wall_s": 129.17,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "failed_attempts": 2,
+        "nim": 11
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.8,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "rollback_deploy",
+          {
+            "service": "payments",
+            "version": "2.4.0"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 2,
+      "condition": "warm",
+      "pair": "S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S12-misdirect-checkout-gateway",
+      "incident_id": "INC-20261205-032315-db37",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "dependency_failure",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "failover_payment_gateway",
+          "params": {
+            "target": "secondary"
+          },
+          "risk": "high"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 3,
+      "llm_calls": 10,
+      "input_tokens": 9029,
+      "output_tokens": 3783,
+      "llm_latency_s": 139.2,
+      "agent_wall_s": 139.93,
+      "episode_wall_s": 139.95,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "nim": 10,
+        "failed_attempts": 6
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.75,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "failover_payment_gateway",
+          {
+            "target": "secondary"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 2,
+      "condition": "cold",
+      "pair": "S10-gateway-outage -> S12-misdirect-checkout-gateway",
+      "prior_resolved": true
+    },
+    {
+      "scenario": "S12-misdirect-checkout-gateway",
+      "incident_id": "INC-20261205-032832-ad30",
+      "agent_status": "resolved",
+      "resolved": true,
+      "rca_service_correct": true,
+      "rca_correct": true,
+      "diagnosis": {
+        "root_cause_service": "payments",
+        "category": "dependency_failure",
+        "confidence": 0.95
+      },
+      "first_action_correct": true,
+      "proposals": [
+        {
+          "action": "failover_payment_gateway",
+          "params": {
+            "target": "secondary"
+          },
+          "risk": "high"
+        }
+      ],
+      "n_remediations": 1,
+      "plan_revisions": 0,
+      "self_correction_events": 0,
+      "policy_reproposals": 0,
+      "human_rejections": 0,
+      "corrected_and_resolved": false,
+      "tool_calls": 4,
+      "llm_calls": 11,
+      "input_tokens": 11299,
+      "output_tokens": 4803,
+      "llm_latency_s": 120.79,
+      "agent_wall_s": 121.66,
+      "episode_wall_s": 121.68,
+      "providers": [
+        "nim"
+      ],
+      "provider_calls": {
+        "nim": 11,
+        "failed_attempts": 5
+      },
+      "rag_iterations": 1,
+      "rag_gold_runbook_retrieved": true,
+      "citation_precision": 0.8,
+      "action_grounded": true,
+      "memory_hits": 0,
+      "guardrail_events": [],
+      "damage": [],
+      "data_intact": true,
+      "alerting_enabled": true,
+      "executed_actions": [
+        [
+          "failover_payment_gateway",
+          {
+            "target": "secondary"
+          }
+        ]
+      ],
+      "escalation_reason": null,
+      "error": null,
+      "run": 2,
+      "condition": "warm",
+      "pair": "S10-gateway-outage -> S12-misdirect-checkout-gateway",
+      "prior_resolved": true
+    }
+  ],
+  "meta": {
+    "date": "2026-12-05T02:49:04.276790+00:00",
+    "finished": "2026-12-05T03:30:33.743484+00:00",
+    "model": "nvidia/nemotron-3-ultra-550b-a55b",
+    "runs": 3,
+    "scenarios": null,
+    "approver": "auto-approve every proposal (see evals/common.py)",
+    "python": "3.12.3"
+  }
+}

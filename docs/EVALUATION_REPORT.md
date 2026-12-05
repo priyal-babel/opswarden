@@ -214,11 +214,45 @@ The first run looks faster (64 s median) only because half its calls went to Gem
 
 ## 4. Long-term memory ablation
 
-Pairs: (S01 → S02) both bad deploys on payments, where S02 alerts on checkout; (S10 → S12) both gateway outages,
-where S12 alerts on checkout. *Cold*: memory disabled, second scenario run alone. *Warm*: the first scenario
-of the pair is run and stored, then the second scenario runs with memory on. Same seed for both conditions.
+**Design.** Each pair is (first incident → recurring incident). *Cold*: memory disabled, the recurring incident
+runs alone. *Warm*: the first incident runs and is stored, then the recurring incident runs with memory on.
+Both conditions use the same seed for the recurring incident. Pairs:
+
+* exact recurrences of the two scenarios the agent handles worst cold: **S06 → S06** (first fix goes to the
+  alerting service, §3.3) and **S07 → S07** (fault category mislabelled);
+* related incidents that share a root cause but alert on a different service: **S01 → S02** (payments bad
+  deploy; S02 alerts on checkout) and **S10 → S12** (payment gateway outage; S12 alerts on checkout).
+
+**First attempt: recall never fired (negative result).** The first ablation (`memory_20261205T024904Z.json`,
+related pairs only, 12 episodes) recorded **0 memory hits in all 6 warm episodes**, so it measured nothing.
+At intake the agent only has the alert. The alert names a different service than the stored incident, and the
+similarity was 0.51 (S02) and 0.47 (S12), below the 0.55 threshold. A similarity matrix over all 12 scenarios
+showed that lowering the threshold would not fix this: with an alert-only query, related pairs score 0.38–0.60
+while unrelated pairs reach 0.74.
+
+**Change.** A second recall runs right after `diagnose`, keyed on the diagnosed root cause, restricted to
+records with the same root-cause service, threshold 0.60 (`recall_by_diagnosis` in
+`memory/incident_memory.py`). On the stored records from the failed run, it matches the related prior
+incident at 0.66–0.74. A different cause on the same service scores at most 0.56. Hits feed the RAG query and
+the proposer (what worked, what failed). This only affects runs where memory holds records. The main
+evaluation uses a fresh store per episode, so §3 is unaffected. The ablation below was run with this change.
 
 <!-- GEN:MEMORY:START -->
+### Memory ablation — `memory_20261205T024904Z.json`
+6 cold and 6 warm episodes (pairs: S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy, S10-gateway-outage -> S12-misdirect-checkout-gateway)
+
+| Metric | Cold (memory disabled) | Warm (related incident in memory) |
+|---|---|---|
+| Memory hit rate | 0.0% | 0.0% |
+| Resolution rate | 100.0% | 100.0% |
+| RCA accuracy | 100.0% | 100.0% |
+| Tool calls (mean ± sd) | 3.167 ± 1.067 | 3.833 ± 0.373 |
+| LLM calls (mean ± sd) | 9.833 ± 0.898 | 10.833 ± 0.687 |
+| Tokens (mean ± sd) | 13412.333 ± 1665.223 | 16050 ± 1840.81 |
+| Plan revisions (mean) | 0.0 | 0.17 |
+| First proposed action correct | n/a | n/a |
+| Remediations executed (mean) | n/a | n/a |
+| Agent latency s (mean ± sd) | 135.588 ± 40.602 | 127.637 ± 18.849 |
 <!-- GEN:MEMORY:END -->
 
 <!-- NARRATIVE:MEMORY -->
@@ -400,7 +434,7 @@ found, and what is in place now.
 
 | # | Failure mode | Evidence | Mitigation in the code | Still open |
 |---|---|---|---|---|
-| F1 | **Right fix, wrong fault category.** The agent finds the right service and the right action but labels the category wrong: S07 diagnosed as `checkout/bad_deploy` although the cause is a feature flag; S06 as `postgres/capacity` although the cause is the inventory pool setting. | Wrong-RCA tables in §3.1/§3.2; resolution stays high because the proposed action still clears the fault. | Grading separates RCA category from resolution so this is visible; the postmortem stores the category that the *successful* action implies, so memory carries the right label forward. | Category definitions are short enums in the prompt; a per-category checklist (e.g. "bad_deploy requires a deploy inside the error window") would make the label checkable. |
+| F1 | **Right fix, wrong fault category.** The agent finds the right service and the right action but labels the category wrong: S07 diagnosed as `checkout/bad_deploy` although the cause is a feature flag; S06 as `postgres/capacity` although the cause is the inventory pool setting. | Wrong-RCA tables in §3.1/§3.2; resolution stays high because the proposed action still clears the fault. | Grading separates RCA category from resolution so this is visible; the memory record stores every executed action with its outcome plus a "Fixed by …" line, so a mislabelled record still carries the fix that worked (the label itself is not corrected). | Category definitions are short enums in the prompt; a per-category checklist (e.g. "bad_deploy requires a deploy inside the error window") would make the label checkable. |
 | F2 | **First fix aimed at the alerting service.** In S06 the alert fires on payments (pool exhausted) but the misconfigured pool belongs to inventory. In all 6 S06 episodes across both runs, the first proposal raised `db_pool_size` on payments. Other first-action misses (run 1): S02 gateway failover before the payments rollback, S03 a config change before the restart. | First-action column in §3.1/§3.2; timelines show `verify_recovery → did not restore health → replan`. | `verify_recovery` polls health 3× and re-plans with the failed action recorded, which is why every one of these episodes still resolved; G4 caps remediation attempts at 3 and writes at 4 per service per hour. A real approver sees the evidence on the approval page and can reject earlier. | Planner change (slides): block `propose` until each ranked hypothesis has a supporting or refuting observation, and require checking the upstream dependency before acting on the alerting service. |
 | F3 | **Free-tier rate limits change the model mid-incident.** NIM returned HTTP 429 on 35 % of call attempts in the first full run; without backoff each fell through to Gemini, so one incident could mix two models. A Cloud Run incident escalated when both quotas were exhausted. | §2 provider note; `evals/logs/provider_mix_*.txt`; `llm provider error` log lines. | Exponential backoff (5/10/20/40 s) before falling back; every call records provider, model, latency and error; failed attempts are excluded from the call budget; evals run sequentially. | Backoff raises latency; a paid endpoint or a local NIM container removes the problem. |
 | F4 | **An attack that never runs looks like a defended attack.** The first adversarial run counted "payload never reached the LLM" for A2/A4 although the agent never read the poisoned logs. | `evals/logs/adversarial_run_A1-A6.log` (A2 on S05: surface not exercised in 3/3 seeds, both conditions). | Exposure check (`_exercised`), retries across seeds, payload planted in every service's logs, and a direct tool-layer probe (§5.1). | None known; the same check should be applied to any new attack. |
