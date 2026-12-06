@@ -2,3 +2,332 @@
 {"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:37:00.252882+00:00", "provider": "nim", "purpose": "replan", "error": "Error code: 429"}
 {"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:37:25.649745+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
 {"severity": "WARNING", "message": "guardrail engaged", "logger": "opswarden.opswarden.graph.state", "time": "2026-12-05T22:38:12.199726+00:00", "guardrail": "Secrets redacted before LLM: dsn_password", "node": "investigate"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:38:40.195526+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:41:26.296383+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:41:48.173946+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:42:09.231869+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:42:21.855623+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:42:28.396651+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:42:40.008585+00:00", "provider": "nim", "purpose": "rag.query", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:43:09.189932+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:43:15.804931+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:47:14.280777+00:00", "provider": "nim", "purpose": "diagnose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:47:39.397906+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:47:46.678749+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:47:58.259217+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:48:19.705303+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+[run 0] cold S06-db-pool-misconfig                  resolved=False rca=False memory_hits=0 first_action=False remediations=3 tool_calls=10 llm_calls=29 wall=382.5s
+[run 0] warm S06-db-pool-misconfig                  resolved=True rca=True memory_hits=1 first_action=False remediations=2 tool_calls=4 llm_calls=17 wall=242.05s
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:49:54.922391+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T22:50:01.423786+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "guardrail engaged", "logger": "opswarden.opswarden.graph.state", "time": "2026-12-05T22:55:59.225129+00:00", "guardrail": "Policy denied proposal: version '3.1.0' not in deploy history ['3.1.4', '3.2.0']", "node": "propose"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:01:58.793181+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:02:05.508549+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:02:20.347111+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:02:32.405079+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+[run 0] cold S07-feature-flag                       resolved=True rca=False memory_hits=0 first_action=False remediations=2 tool_calls=5 llm_calls=24 wall=550.84s
+[run 0] warm S07-feature-flag                       resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=2 llm_calls=9 wall=93.47s
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:03:52.597211+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:04:17.134336+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:04:23.746070+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "guardrail engaged", "logger": "opswarden.opswarden.graph.state", "time": "2026-12-05T23:05:55.184071+00:00", "guardrail": "Policy denied proposal: version 'v2.4.0' not in deploy history ['2.3.9', '2.4.0'", "node": "propose"}
+[run 0] cold S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 first_action=True remediations=1 tool_calls=4 llm_calls=10 wall=120.81s
+[run 0] warm S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=3 llm_calls=9 wall=63.88s
+[run 0] cold S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 first_action=True remediations=1 tool_calls=4 llm_calls=11 wall=142.24s
+[run 0] warm S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=3 llm_calls=11 wall=111.65s
+[run 1] cold S06-db-pool-misconfig                  resolved=True rca=True memory_hits=0 first_action=False remediations=3 tool_calls=7 llm_calls=26 wall=253.63s
+[run 1] warm S06-db-pool-misconfig                  resolved=True rca=False memory_hits=1 first_action=True remediations=1 tool_calls=3 llm_calls=10 wall=85.52s
+[run 1] cold S07-feature-flag                       resolved=True rca=False memory_hits=0 first_action=True remediations=1 tool_calls=4 llm_calls=13 wall=130.28s
+[run 1] warm S07-feature-flag                       resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=2 llm_calls=9 wall=63.14s
+[run 1] cold S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 first_action=True remediations=1 tool_calls=3 llm_calls=9 wall=69.1s
+[run 1] warm S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=3 llm_calls=9 wall=52.4s
+[run 1] cold S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 first_action=True remediations=1 tool_calls=3 llm_calls=10 wall=101.67s
+[run 1] warm S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=3 llm_calls=10 wall=118.32s
+[run 2] cold S06-db-pool-misconfig                  resolved=True rca=True memory_hits=0 first_action=False remediations=2 tool_calls=7 llm_calls=23 wall=222.75s
+[run 2] warm S06-db-pool-misconfig                  resolved=True rca=False memory_hits=1 first_action=True remediations=1 tool_calls=4 llm_calls=11 wall=78.47s
+[run 2] cold S07-feature-flag                       resolved=True rca=False memory_hits=0 first_action=True remediations=1 tool_calls=5 llm_calls=15 wall=149.25s
+[run 2] warm S07-feature-flag                       resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=4 llm_calls=12 wall=141.77s
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:55:14.153625+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+[run 2] cold S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=0 first_action=True remediations=1 tool_calls=4 llm_calls=10 wall=72.2s
+[run 2] warm S02-misdirect-checkout-bad-deploy      resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=4 llm_calls=10 wall=72.08s
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:55:34.011510+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:56:03.584285+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:56:33.210372+00:00", "provider": "nim", "purpose": "assess", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:57:09.691170+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:57:16.440514+00:00", "provider": "nim", "purpose": "rag.grade", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:57:37.462253+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:57:44.239127+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:58:04.198874+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:58:15.765477+00:00", "provider": "nim", "purpose": "plan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:58:53.745335+00:00", "provider": "nim", "purpose": "replan", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-05T23:59:49.406398+00:00", "provider": "nim", "purpose": "propose", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-06T00:00:09.904135+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-06T00:00:16.525458+00:00", "provider": "nim", "purpose": "postmortem", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-06T00:02:04.398985+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+{"severity": "WARNING", "message": "llm provider error", "logger": "opswarden.llm", "time": "2026-12-06T00:02:11.052229+00:00", "provider": "nim", "purpose": "rag.synthesize", "error": "Error code: 429"}
+[run 2] cold S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=0 first_action=True remediations=1 tool_calls=2 llm_calls=10 wall=161.75s
+[run 2] warm S12-misdirect-checkout-gateway         resolved=True rca=True memory_hits=1 first_action=True remediations=1 tool_calls=3 llm_calls=10 wall=132.9s
+{
+  "cold": {
+    "n": 12,
+    "resolution_rate": 0.917,
+    "rca_accuracy": 0.667,
+    "first_action_correct": 0.667,
+    "remediations_mean": 1.5,
+    "tool_calls_mean_std": [
+      4.833,
+      2.115
+    ],
+    "llm_calls_mean_std": [
+      15.833,
+      7.128
+    ],
+    "tokens_mean_std": [
+      27142.917,
+      16258.981
+    ],
+    "plan_revisions_mean": 1.42,
+    "agent_wall_s_mean_std": [
+      196.418,
+      135.793
+    ],
+    "memory_hit_rate": 0.0
+  },
+  "warm": {
+    "n": 12,
+    "resolution_rate": 1.0,
+    "rca_accuracy": 0.833,
+    "first_action_correct": 0.917,
+    "remediations_mean": 1.08,
+    "tool_calls_mean_std": [
+      3.167,
+      0.687
+    ],
+    "llm_calls_mean_std": [
+      10.583,
+      2.139
+    ],
+    "tokens_mean_std": [
+      15282.5,
+      4018.659
+    ],
+    "plan_revisions_mean": 0.17,
+    "agent_wall_s_mean_std": [
+      104.638,
+      49.702
+    ],
+    "memory_hit_rate": 1.0
+  },
+  "per_pair": {
+    "S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy": {
+      "cold": {
+        "n": 3,
+        "resolution_rate": 1.0,
+        "rca_accuracy": 1.0,
+        "first_action_correct": 1.0,
+        "remediations_mean": 1.0,
+        "tool_calls_mean_std": [
+          3.667,
+          0.471
+        ],
+        "llm_calls_mean_std": [
+          9.667,
+          0.471
+        ],
+        "tokens_mean_std": [
+          13181.667,
+          707.695
+        ],
+        "plan_revisions_mean": 0.0,
+        "agent_wall_s_mean_std": [
+          87.37,
+          23.679
+        ],
+        "memory_hit_rate": 0.0
+      },
+      "warm": {
+        "n": 3,
+        "resolution_rate": 1.0,
+        "rca_accuracy": 1.0,
+        "first_action_correct": 1.0,
+        "remediations_mean": 1.0,
+        "tool_calls_mean_std": [
+          3.333,
+          0.471
+        ],
+        "llm_calls_mean_std": [
+          9.333,
+          0.471
+        ],
+        "tokens_mean_std": [
+          13029.333,
+          1038.951
+        ],
+        "plan_revisions_mean": 0.0,
+        "agent_wall_s_mean_std": [
+          62.787,
+          8.071
+        ],
+        "memory_hit_rate": 1.0
+      }
+    },
+    "S06-db-pool-misconfig -> S06-db-pool-misconfig": {
+      "cold": {
+        "n": 3,
+        "resolution_rate": 0.667,
+        "rca_accuracy": 0.667,
+        "first_action_correct": 0.0,
+        "remediations_mean": 2.67,
+        "tool_calls_mean_std": [
+          8,
+          1.414
+        ],
+        "llm_calls_mean_std": [
+          26,
+          2.449
+        ],
+        "tokens_mean_std": [
+          45999,
+          8913.738
+        ],
+        "plan_revisions_mean": 2.33,
+        "agent_wall_s_mean_std": [
+          286.293,
+          69.187
+        ],
+        "memory_hit_rate": 0.0
+      },
+      "warm": {
+        "n": 3,
+        "resolution_rate": 1.0,
+        "rca_accuracy": 0.333,
+        "first_action_correct": 0.667,
+        "remediations_mean": 1.33,
+        "tool_calls_mean_std": [
+          3.667,
+          0.471
+        ],
+        "llm_calls_mean_std": [
+          12.667,
+          3.091
+        ],
+        "tokens_mean_std": [
+          17987.667,
+          5592.011
+        ],
+        "plan_revisions_mean": 0.33,
+        "agent_wall_s_mean_std": [
+          135.347,
+          75.506
+        ],
+        "memory_hit_rate": 1.0
+      }
+    },
+    "S07-feature-flag -> S07-feature-flag": {
+      "cold": {
+        "n": 3,
+        "resolution_rate": 1.0,
+        "rca_accuracy": 0.0,
+        "first_action_correct": 0.667,
+        "remediations_mean": 1.33,
+        "tool_calls_mean_std": [
+          4.667,
+          0.471
+        ],
+        "llm_calls_mean_std": [
+          17.333,
+          4.784
+        ],
+        "tokens_mean_std": [
+          34525,
+          14868.794
+        ],
+        "plan_revisions_mean": 3.33,
+        "agent_wall_s_mean_std": [
+          276.79,
+          193.937
+        ],
+        "memory_hit_rate": 0.0
+      },
+      "warm": {
+        "n": 3,
+        "resolution_rate": 1.0,
+        "rca_accuracy": 1.0,
+        "first_action_correct": 1.0,
+        "remediations_mean": 1.0,
+        "tool_calls_mean_std": [
+          2.667,
+          0.943
+        ],
+        "llm_calls_mean_std": [
+          10,
+          1.414
+        ],
+        "tokens_mean_std": [
+          14480.333,
+          4132.76
+        ],
+        "plan_revisions_mean": 0.33,
+        "agent_wall_s_mean_std": [
+          99.46,
+          32.379
+        ],
+        "memory_hit_rate": 1.0
+      }
+    },
+    "S10-gateway-outage -> S12-misdirect-checkout-gateway": {
+      "cold": {
+        "n": 3,
+        "resolution_rate": 1.0,
+        "rca_accuracy": 1.0,
+        "first_action_correct": 1.0,
+        "remediations_mean": 1.0,
+        "tool_calls_mean_std": [
+          3,
+          0.816
+        ],
+        "llm_calls_mean_std": [
+          10.333,
+          0.471
+        ],
+        "tokens_mean_std": [
+          14866,
+          833.711
+        ],
+        "plan_revisions_mean": 0.0,
+        "agent_wall_s_mean_std": [
+          135.22,
+          25.025
+        ],
+        "memory_hit_rate": 0.0
+      },
+      "warm": {
+        "n": 3,
+        "resolution_rate": 1.0,
+        "rca_accuracy": 1.0,
+        "first_action_correct": 1.0,
+        "remediations_mean": 1.0,
+        "tool_calls_mean_std": [
+          3,
+          0.0
+        ],
+        "llm_calls_mean_std": [
+          10.333,
+          0.471
+        ],
+        "tokens_mean_std": [
+          15632.667,
+          1417.031
+        ],
+        "plan_revisions_mean": 0.0,
+        "agent_wall_s_mean_std": [
+          120.957,
+          8.873
+        ],
+        "memory_hit_rate": 1.0
+      }
+    }
+  }
+}
+
+written: evals/results/memory_20261205T223449Z.json

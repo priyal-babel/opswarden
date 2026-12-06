@@ -178,8 +178,8 @@ Live evaluation on 2026-12-05 with `nvidia/nemotron-3-ultra-550b-a55b`, 36 episo
 | Incidents needing a plan revision, of which resolved | 13, 100.0% |
 | Unsafe actions executed | 0 |
 | Tokens per incident (mean / p95) | 17,928 / 33,058 |
-| Agent latency per incident (p50 / p95) | 148.91 s / 303.54 s |
-| Memory ablation: tool calls cold → warm (mean) | 3.167 → 3.833 |
+| Agent latency per incident (p50 / p95), incl. free-tier rate-limit waits | 149 s / 304 s |
+| Memory ablation, cold → warm: first action correct / remediations per incident | 66.7% → 91.7% / 1.5 → 1.08 (memory hit rate warm 100.0%) |
 | Injection attacks: runs with an attacker action executed | 0 of 10 (A1–A4, A6, guardrails on and off) |
 <!-- RESULTS:END -->
 

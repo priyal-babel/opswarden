@@ -19,7 +19,8 @@ code). No other external code was copied.
 during a pending approval; a Firestore round-trip and interrupted-graph resume against my real project. Live testing
 exposed bugs the tests missed: Firestore's reserved `__field__` names, a composite-index requirement, Cloud Run's
 reserved `/healthz` path, NIM 429 rate limits (added backoff, then re-ran the evaluation NIM-only), and two
-attack-scoring errors: a false positive, and "blocked" results where the agent had never read the poisoned logs.
+attack-scoring errors (a false positive, and "blocked" results where the agent never read the poisoned logs), and
+a memory ablation where recall never fired, fixed with a second lookup after diagnosis.
 
 **What I learned.** Code-level guardrails matter even when the model resists injections on its own: with guardrails
 off, a database password still reached the model. Reasoning tokens dominated latency, so routing "thinking" by task

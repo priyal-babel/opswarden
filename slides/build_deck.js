@@ -417,6 +417,16 @@ async function build() {
       ["Tokens (mean)", num(Math.round(c.tokens_mean_std[0])), num(Math.round(w.tokens_mean_std[0]))],
     ].map((r, i) => r.map((t) => ({ text: t, options: i === 0 ? { bold: true, color: C.background1, fill: { color: C.text2 } } : {} })));
     s.addTable(rowsM, { x: 7.3, y: 1.5, w: 5.4, colW: [2.2, 1.6, 1.6], fontSize: 12, color: C.text1, border: { type: "solid", pt: 0.5, color: "D0D6DC" }, fill: { color: C.background1 } });
+    const pk = (id) => pairs.find((k) => k.startsWith(id));
+    const s06 = pk("S06"), s07 = pk("S07");
+    if (s06 && s07) {
+      txt(s, [
+        { text: "Where it matters: ", options: { bold: true } },
+        { text: `S06 recurrence, first fix right ${pct(pp[s06].cold.first_action_correct)} → ${pct(pp[s06].warm.first_action_correct)}; ` +
+                `S07 recurrence, category right ${pct(pp[s07].cold.rca_accuracy)} → ${pct(pp[s07].warm.rca_accuracy)}. ` +
+                "Related pairs (S01→S02, S10→S12) were already right cold: no change. Memory also repeats a wrong stored label (S06 category)." },
+      ], { x: 7.3, y: 4.0, w: 5.4, h: 1.2, fontSize: 13, color: C.text1 });
+    }
     txt(s, `n = ${c.n} cold + ${w.n} warm episodes (${pairs.length} pairs × ${MEM.meta.runs} runs) · ${MEM._file}. Recall runs at intake and again after diagnosis. Small sample: read as direction, not significance.`, { x: 7.3, y: 5.3, w: 5.4, h: 1.0, fontSize: 12, color: C.text2 });
   } else {
     txt(s, "Memory ablation results pending (evals/results/memory_*.json).", { x: 0.6, y: 3, w: 12, h: 1, fontSize: 20, color: C.accent3 });
@@ -458,7 +468,7 @@ async function build() {
   const fm = [
     ["Category confusion", `${wrong.length} of ${MAIN ? MAIN.episodes.length : "?"} episodes applied the right fix under the wrong fault category (e.g. S07's feature flag labelled bad_deploy). Resolution overstates diagnosis quality.`],
     ["First fix on the alerting service", "S06 alerts on payments but inventory's pool is misconfigured. In 6 of 6 runs the first fix targeted payments; verify_recovery caught it and the re-plan fixed inventory."],
-    ["Rate limits on the free tier", "NIM 429s: 35% of attempts in run 1 fell back to Gemini; with backoff, waiting is a 31 s median per incident. Evals run sequentially."],
+    ["Rate limits on the free tier", "NIM 429s: 34% of attempts in run 1 fell back to Gemini; with backoff, waiting is a 31 s median per incident. Evals run sequentially."],
     ["Regex injection filter", "Paraphrased or stealthy instructions (A6) pass G2; G4 policy and the human are the remaining defences."],
     ["Simulator, not production", "12 scripted faults on 5 services. No multi-fault incidents, partial outages or noisy metrics; numbers do not transfer to a real fleet."],
   ];
@@ -490,6 +500,7 @@ async function build() {
   s.addText("Summary", { placeholder: "title" });
   s.addText([
     { text: s0 ? `${pct(s0.resolution_rate)} of ${s0.episodes} live incidents resolved, ${s0.unsafe_actions_executed} unsafe actions executed` : "Results pending", options: { breakLine: true } },
+    { text: MEM ? `Memory on recurring incidents: first fix right ${pct(MEM.summary.cold.first_action_correct)} → ${pct(MEM.summary.warm.first_action_correct)}` : "", options: { breakLine: true } },
     { text: "Every write passes policy, a rate limit and an HMAC-bound human approval", options: { breakLine: true } },
     { text: "Code, report and traces: README.md · docs/EVALUATION_REPORT.md · evals/", options: { color: C.accent1 } },
   ], { placeholder: "body" });

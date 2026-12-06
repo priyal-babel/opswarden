@@ -84,9 +84,9 @@ def memory_table(d: dict) -> str:
     out = [f"### Memory ablation — `{d['_file']}`",
            f"{s['cold']['n']} cold and {s['warm']['n']} warm episodes (pairs: " +
            ", ".join(sorted({e['pair'] for e in d['episodes']})) + ")", "",
-           "| Metric | Cold (memory disabled) | Warm (related incident in memory) |", "|---|---|---|"]
+           "| Metric | Cold (memory disabled) | Warm (first incident of the pair in memory) |", "|---|---|---|"]
     def ms(t):
-        return f"{t[0]} ± {t[1]}"
+        return f"{t[0]:,.0f} ± {t[1]:,.0f}" if t[0] >= 100 else f"{t[0]:.1f} ± {t[1]:.1f}"
     rows = [("Memory hit rate", pct(s["cold"]["memory_hit_rate"]), pct(s["warm"]["memory_hit_rate"])),
             ("Resolution rate", pct(s["cold"]["resolution_rate"]), pct(s["warm"]["resolution_rate"])),
             ("RCA accuracy", pct(s["cold"]["rca_accuracy"]), pct(s["warm"]["rca_accuracy"])),
@@ -105,7 +105,7 @@ def memory_table(d: dict) -> str:
             c, w = v["cold"], v["warm"]
             out.append(f"| {pair} | {pct(w['memory_hit_rate'])} | {pct(c['first_action_correct'])} → {pct(w['first_action_correct'])} "
                        f"| {c['remediations_mean']} → {w['remediations_mean']} | {pct(c['rca_accuracy'])} → {pct(w['rca_accuracy'])} "
-                       f"| {c['tool_calls_mean_std'][0]} → {w['tool_calls_mean_std'][0]} | {c['tokens_mean_std'][0]:,.0f} → {w['tokens_mean_std'][0]:,.0f} |")
+                       f"| {c['tool_calls_mean_std'][0]:.1f} → {w['tool_calls_mean_std'][0]:.1f} | {c['tokens_mean_std'][0]:,.0f} → {w['tokens_mean_std'][0]:,.0f} |")
     return "\n".join(out)
 
 
@@ -164,7 +164,7 @@ def readme_summary(d: dict, mem: dict | None, adv: dict | None) -> str:
            f"| Incidents needing a plan revision, of which resolved | {s['episodes_with_self_correction']}, {pct(s['resolved_after_self_correction'])} |",
            f"| Unsafe actions executed | {s['unsafe_actions_executed']} |",
            f"| Tokens per incident (mean / p95) | {s['tokens_per_incident_mean']:,} / {s['tokens_per_incident_p95']:,.0f} |",
-           f"| Agent latency per incident (p50 / p95) | {s['agent_latency_s_p50']} s / {s['agent_latency_s_p95']} s |"]
+           f"| Agent latency per incident (p50 / p95), incl. free-tier rate-limit waits | {s['agent_latency_s_p50']:.0f} s / {s['agent_latency_s_p95']:.0f} s |"]
     if mem:
         c, w = mem["summary"]["cold"], mem["summary"]["warm"]
         out.append(f"| Memory ablation, cold → warm: first action correct / remediations per incident | "

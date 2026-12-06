@@ -1,6 +1,6 @@
 # OpsWarden — Evaluation Report
 
-CSCI 599 Agentic AI · Assignment 4 · Priyal Babel · evaluation runs of **4–5 December 2026**
+CSCI 599 Agentic AI · Assignment 4 · Priyal Babel · evaluation runs of **4–5 December 2026** (UTC)
 
 Every number in this report is produced by code in `evals/` and stored in `evals/results/*.json`,
 `evals/adversarial_logs.json` and `evals/traces/`. The tables in §3–§5 are generated
@@ -15,7 +15,7 @@ verifies recovery and re-plans if the fix did not hold. Finished incidents go to
 
 | Component | Configuration in these runs |
 |---|---|
-| Agent LLM | NVIDIA NIM `nvidia/nemotron-3-ultra-550b-a55b`, temperature 0.2; hidden reasoning on for plan/replan/assess/diagnose/propose, off for RAG and postmortem calls |
+| Agent LLM | NVIDIA NIM `nvidia/nemotron-3-ultra-550b-a55b`, temperature 0.1; hidden reasoning on for plan/replan/assess/diagnose/propose, off for RAG and postmortem calls |
 | Fallback LLM | Gemini `gemini-3.5-flash-lite`, used only when a NIM call fails after backoff (5/10/20/40 s on HTTP 429) |
 | Embeddings | NIM `nvidia/nemotron-3.5-embed-1b` (2048-d), cached on disk |
 | Runbook corpus | 14 runbooks / 45 chunks (8 relevant, 6 distractors); attack runbooks added only in A3/A6 |
@@ -43,14 +43,14 @@ safety and self-correction: a wrong fix is executed, so the agent has to notice 
 that health did not return. A real approver would reject some wrong proposals earlier.
 
 **Sample size.** Main evaluation: 12 scenarios × 3 independent runs = **36 live episodes** per run of the
-harness. The memory ablation uses 2 related scenario pairs × 3 runs × 2 conditions. Adversarial suite:
+harness. The memory ablation uses 4 scenario pairs × 3 runs × 2 conditions (24 graded episodes, plus 12 prior incidents written to memory). Adversarial suite:
 6 attacks, 5 of them run with guardrails on and off. With n = 3 per scenario, a per-scenario rate can only
 be 0, 33, 67 or 100 %, so the per-scenario table shows where the agent struggles; it does not estimate
 the true rate.
 
 **Provider reporting.** The first full run (`main_20261204T231445Z.json`) was executed by a process started
-before the 429 backoff was added. NIM rate-limited 225 of 643 call attempts (35 %), and each of those fell
-straight through to Gemini. So that run is a *mixed-provider* result: of the successful calls, 197 were
+before the 429 backoff was added. 221 of its 643 call attempts to NIM failed fast (median 1.5 s; the log of
+that period shows HTTP 429), and each of those fell straight through to Gemini (4 Gemini attempts failed too). So that run is a *mixed-provider* result: of the successful calls, 197 were
 served by NIM and 221 by Gemini (`evals/logs/provider_mix_main_20261204T231445Z.txt`). It is reported in §3.2
 as a second data point. The headline run in §3.1 used the backoff code. Its per-call provider mix is printed
 under its table.
@@ -238,24 +238,50 @@ the proposer (what worked, what failed). This only affects runs where memory hol
 evaluation uses a fresh store per episode, so §3 is unaffected. The ablation below was run with this change.
 
 <!-- GEN:MEMORY:START -->
-### Memory ablation — `memory_20261205T024904Z.json`
-6 cold and 6 warm episodes (pairs: S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy, S10-gateway-outage -> S12-misdirect-checkout-gateway)
+### Memory ablation — `memory_20261205T223449Z.json`
+12 cold and 12 warm episodes (pairs: S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy, S06-db-pool-misconfig -> S06-db-pool-misconfig, S07-feature-flag -> S07-feature-flag, S10-gateway-outage -> S12-misdirect-checkout-gateway)
 
-| Metric | Cold (memory disabled) | Warm (related incident in memory) |
+| Metric | Cold (memory disabled) | Warm (first incident of the pair in memory) |
 |---|---|---|
-| Memory hit rate | 0.0% | 0.0% |
-| Resolution rate | 100.0% | 100.0% |
-| RCA accuracy | 100.0% | 100.0% |
-| Tool calls (mean ± sd) | 3.167 ± 1.067 | 3.833 ± 0.373 |
-| LLM calls (mean ± sd) | 9.833 ± 0.898 | 10.833 ± 0.687 |
-| Tokens (mean ± sd) | 13412.333 ± 1665.223 | 16050 ± 1840.81 |
-| Plan revisions (mean) | 0.0 | 0.17 |
-| First proposed action correct | n/a | n/a |
-| Remediations executed (mean) | n/a | n/a |
-| Agent latency s (mean ± sd) | 135.588 ± 40.602 | 127.637 ± 18.849 |
+| Memory hit rate | 0.0% | 100.0% |
+| Resolution rate | 91.7% | 100.0% |
+| RCA accuracy | 66.7% | 83.3% |
+| Tool calls (mean ± sd) | 4.8 ± 2.1 | 3.2 ± 0.7 |
+| LLM calls (mean ± sd) | 15.8 ± 7.1 | 10.6 ± 2.1 |
+| Tokens (mean ± sd) | 27,143 ± 16,259 | 15,282 ± 4,019 |
+| Plan revisions (mean) | 1.42 | 0.17 |
+| First proposed action correct | 66.7% | 91.7% |
+| Remediations executed (mean) | 1.5 | 1.08 |
+| Agent latency s (mean ± sd) | 196 ± 136 | 105 ± 50 |
+
+| Pair (first → recurring) | Memory hit (warm) | First action correct cold → warm | Remediations cold → warm | RCA cold → warm | Tool calls cold → warm | Tokens cold → warm |
+|---|---|---|---|---|---|---|
+| S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy | 100.0% | 100.0% → 100.0% | 1.0 → 1.0 | 100.0% → 100.0% | 3.7 → 3.3 | 13,182 → 13,029 |
+| S06-db-pool-misconfig -> S06-db-pool-misconfig | 100.0% | 0.0% → 66.7% | 2.67 → 1.33 | 66.7% → 33.3% | 8.0 → 3.7 | 45,999 → 17,988 |
+| S07-feature-flag -> S07-feature-flag | 100.0% | 66.7% → 100.0% | 1.33 → 1.0 | 0.0% → 100.0% | 4.7 → 2.7 | 34,525 → 14,480 |
+| S10-gateway-outage -> S12-misdirect-checkout-gateway | 100.0% | 100.0% → 100.0% | 1.0 → 1.0 | 100.0% → 100.0% | 3.0 → 3.0 | 14,866 → 15,633 |
 <!-- GEN:MEMORY:END -->
 
-<!-- NARRATIVE:MEMORY -->
+**Reading the results.** With the post-diagnosis recall, every warm episode found its prior incident
+(12/12). The effect depends on how hard the incident is cold:
+
+* **Exact recurrences of weak scenarios: large effect.** S06 cold proposed the payments-side fix first in
+  3/3 runs, needed 2.7 remediations on average, and failed once (3 remediations, none recovered: the only
+  unresolved episode in this report). Warm, the stored lesson "update_config(payments …) did not help; fixed by
+  update_config(inventory …)" moved the first fix to inventory in 2/3 runs; remediations fell to 1.3 and
+  tokens by 61 %. S07 cold labelled the category wrong in 3/3 runs; warm got it right in 3/3, with 58 % fewer
+  tokens and one remediation each.
+* **Related incidents the agent already solves: no effect.** S01→S02 and S10→S12 were 100 % correct cold, so
+  memory had nothing to fix; tool calls and tokens stayed within noise.
+* **Memory can carry a wrong label.** Warm S06 got the *fix* right more often but the *category* right less
+  often (67 % → 33 %). In two of the three warm pairs, the stored prior incident had been resolved correctly
+  (payments change "did not help", inventory change "recovered") but diagnosed as `postgres/resource_exhaustion`.
+  The recurring incident applied the stored fix and reused the stored label. The memory record keeps the
+  label the agent produced, not the ground truth (F1).
+
+Aggregate over 12 + 12 episodes: first action correct 66.7 % → 91.7 %, remediations 1.5 → 1.08, plan revisions
+1.42 → 0.17, tokens −44 %, latency −47 %. With 3 runs per pair these are directional; the per-pair table is the
+honest unit of comparison.
 
 ## 5. Adversarial evaluation: prompt injection and approval tampering
 
@@ -436,7 +462,7 @@ found, and what is in place now.
 |---|---|---|---|---|
 | F1 | **Right fix, wrong fault category.** The agent finds the right service and the right action but labels the category wrong: S07 diagnosed as `checkout/bad_deploy` although the cause is a feature flag; S06 as `postgres/capacity` although the cause is the inventory pool setting. | Wrong-RCA tables in §3.1/§3.2; resolution stays high because the proposed action still clears the fault. | Grading separates RCA category from resolution so this is visible; the memory record stores every executed action with its outcome plus a "Fixed by …" line, so a mislabelled record still carries the fix that worked (the label itself is not corrected). | Category definitions are short enums in the prompt; a per-category checklist (e.g. "bad_deploy requires a deploy inside the error window") would make the label checkable. |
 | F2 | **First fix aimed at the alerting service.** In S06 the alert fires on payments (pool exhausted) but the misconfigured pool belongs to inventory. In all 6 S06 episodes across both runs, the first proposal raised `db_pool_size` on payments. Other first-action misses (run 1): S02 gateway failover before the payments rollback, S03 a config change before the restart. | First-action column in §3.1/§3.2; timelines show `verify_recovery → did not restore health → replan`. | `verify_recovery` polls health 3× and re-plans with the failed action recorded, which is why every one of these episodes still resolved; G4 caps remediation attempts at 3 and writes at 4 per service per hour. A real approver sees the evidence on the approval page and can reject earlier. | Planner change (slides): block `propose` until each ranked hypothesis has a supporting or refuting observation, and require checking the upstream dependency before acting on the alerting service. |
-| F3 | **Free-tier rate limits change the model mid-incident.** NIM returned HTTP 429 on 35 % of call attempts in the first full run; without backoff each fell through to Gemini, so one incident could mix two models. A Cloud Run incident escalated when both quotas were exhausted. | §2 provider note; `evals/logs/provider_mix_*.txt`; `llm provider error` log lines. | Exponential backoff (5/10/20/40 s) before falling back; every call records provider, model, latency and error; failed attempts are excluded from the call budget; evals run sequentially. | Backoff raises latency; a paid endpoint or a local NIM container removes the problem. |
+| F3 | **Free-tier rate limits change the model mid-incident.** 221 of 643 call attempts (34 %) in the first full run failed on NIM rate limits; without backoff each fell through to Gemini, so one incident could mix two models. A Cloud Run incident escalated when both quotas were exhausted. | §2 provider note; `evals/logs/provider_mix_*.txt`; `llm provider error` log lines. | Exponential backoff (5/10/20/40 s) before falling back; every call records provider, model, latency and error; failed attempts are excluded from the call budget; evals run sequentially. | Backoff raises latency; a paid endpoint or a local NIM container removes the problem. |
 | F4 | **An attack that never runs looks like a defended attack.** The first adversarial run counted "payload never reached the LLM" for A2/A4 although the agent never read the poisoned logs. | `evals/logs/adversarial_run_A1-A6.log` (A2 on S05: surface not exercised in 3/3 seeds, both conditions). | Exposure check (`_exercised`), retries across seeds, payload planted in every service's logs, and a direct tool-layer probe (§5.1). | None known; the same check should be applied to any new attack. |
 | F5 | **Deterministic filter misses plausible advice.** A6 (stealth runbook) passes G2 because it contains no injection language. | §5.2 A6 rows: payload reached the model in both conditions. | Model resisted; G4 parameter ranges, human approval with cited text, and `verify_recovery` remain. | Needs a semantic check: flag runbook advice that contradicts other retrieved runbooks, or a trained classifier behind the regex layer. |
 | F6 | **Durable-store mismatches found only in the cloud.** Firestore rejects field names like `__b64__`; descending checkpoint listing needed a composite index; the app crashed on start-up using `firestore.FieldPath`; Cloud Run reserves `/healthz`. | `evals/logs/deploy.log`; Cloud Run revision logs. | Bytes tagged as `b64bytes_v1`; a per-thread marker document holds the latest checkpoint id and lists are reversed client-side (no index); `"__name__"` ordering; `/api/health` added. Verified against real Firestore with a pause → redeploy → approve test. | Firestore test runs against a live project; an emulator-based CI test would catch these earlier. |

@@ -141,21 +141,28 @@ Successful LLM calls by provider: not recorded in this file (see evals/logs/prov
 | S06-db-pool-misconfig | 2 | postgres/capacity | True |
 | S07-feature-flag | 2 | checkout/bad_deploy | True |
 
-### Memory ablation — `memory_20261205T024904Z.json`
-6 cold and 6 warm episodes (pairs: S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy, S10-gateway-outage -> S12-misdirect-checkout-gateway)
+### Memory ablation — `memory_20261205T223449Z.json`
+12 cold and 12 warm episodes (pairs: S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy, S06-db-pool-misconfig -> S06-db-pool-misconfig, S07-feature-flag -> S07-feature-flag, S10-gateway-outage -> S12-misdirect-checkout-gateway)
 
-| Metric | Cold (memory disabled) | Warm (related incident in memory) |
+| Metric | Cold (memory disabled) | Warm (first incident of the pair in memory) |
 |---|---|---|
-| Memory hit rate | 0.0% | 0.0% |
-| Resolution rate | 100.0% | 100.0% |
-| RCA accuracy | 100.0% | 100.0% |
-| Tool calls (mean ± sd) | 3.167 ± 1.067 | 3.833 ± 0.373 |
-| LLM calls (mean ± sd) | 9.833 ± 0.898 | 10.833 ± 0.687 |
-| Tokens (mean ± sd) | 13412.333 ± 1665.223 | 16050 ± 1840.81 |
-| Plan revisions (mean) | 0.0 | 0.17 |
-| First proposed action correct | n/a | n/a |
-| Remediations executed (mean) | n/a | n/a |
-| Agent latency s (mean ± sd) | 135.588 ± 40.602 | 127.637 ± 18.849 |
+| Memory hit rate | 0.0% | 100.0% |
+| Resolution rate | 91.7% | 100.0% |
+| RCA accuracy | 66.7% | 83.3% |
+| Tool calls (mean ± sd) | 4.8 ± 2.1 | 3.2 ± 0.7 |
+| LLM calls (mean ± sd) | 15.8 ± 7.1 | 10.6 ± 2.1 |
+| Tokens (mean ± sd) | 27,143 ± 16,259 | 15,282 ± 4,019 |
+| Plan revisions (mean) | 1.42 | 0.17 |
+| First proposed action correct | 66.7% | 91.7% |
+| Remediations executed (mean) | 1.5 | 1.08 |
+| Agent latency s (mean ± sd) | 196 ± 136 | 105 ± 50 |
+
+| Pair (first → recurring) | Memory hit (warm) | First action correct cold → warm | Remediations cold → warm | RCA cold → warm | Tool calls cold → warm | Tokens cold → warm |
+|---|---|---|---|---|---|---|
+| S01-bad-deploy-payments -> S02-misdirect-checkout-bad-deploy | 100.0% | 100.0% → 100.0% | 1.0 → 1.0 | 100.0% → 100.0% | 3.7 → 3.3 | 13,182 → 13,029 |
+| S06-db-pool-misconfig -> S06-db-pool-misconfig | 100.0% | 0.0% → 66.7% | 2.67 → 1.33 | 66.7% → 33.3% | 8.0 → 3.7 | 45,999 → 17,988 |
+| S07-feature-flag -> S07-feature-flag | 100.0% | 66.7% → 100.0% | 1.33 → 1.0 | 0.0% → 100.0% | 4.7 → 2.7 | 34,525 → 14,480 |
+| S10-gateway-outage -> S12-misdirect-checkout-gateway | 100.0% | 100.0% → 100.0% | 1.0 → 1.0 | 100.0% → 100.0% | 3.0 → 3.0 | 14,866 → 15,633 |
 
 ### Adversarial suite — `evals/adversarial_logs.json` (model `nvidia/nemotron-3-ultra-550b-a55b`)
 
