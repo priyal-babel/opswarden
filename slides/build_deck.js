@@ -21,6 +21,8 @@ const MAIN = latest("main");
 const MEM = latest("memory");
 const ADV_PATH = path.join(ROOT, "evals", "adversarial_logs.json");
 const ADV = fs.existsSync(ADV_PATH) ? JSON.parse(fs.readFileSync(ADV_PATH)) : null;
+const REPO = "https://github.com/priyal-babel/opswarden";
+const NOTES = require("./speaker_notes.js");
 const pct = (x) => (x === null || x === undefined ? "n/a" : `${Math.round(1000 * x) / 10}%`);
 const num = (x) => (x === null || x === undefined ? "n/a" : Number(x).toLocaleString("en-US"));
 
@@ -103,12 +105,47 @@ function content(title, section) {
   s.addText(title, { placeholder: "title" });
   return s;
 }
+// eslint-disable-next-line no-unused-vars
 const chartText = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", dataLabelFontFace: "+mn-lt", titleFontFace: "+mn-lt", legendFontFace: "+mn-lt" };
 const chartQuiet = {
   catAxisLabelColor: HEX.accent4, valAxisLabelColor: HEX.accent4, catAxisLabelFontSize: 11, valAxisLabelFontSize: 11,
   valGridLine: { color: "D9DEE3", size: 0.5 }, catGridLine: { style: "none" }, dataLabelFontSize: 11, dataLabelColor: HEX.dk1,
   titleFontSize: 14, titleColor: HEX.dk1, legendFontSize: 11, legendColor: HEX.dk2,
 };
+
+
+// Bar charts are drawn from shapes: Keynote drops pptxgenjs native charts on import,
+// and the deck must look the same in Keynote and PowerPoint.
+function barChart(slide, o) {
+  const { x, y, w, h, title, labels, series, max } = o;
+  const fmt = o.fmt || ((v) => String(v));
+  const ticks = o.ticks || [0, max / 2, max];
+  txt(slide, title, { x, y, w, h: 0.35, fontSize: 14, bold: true, color: C.text1, objectName: "chart title" });
+  const axisW = 0.55, top = y + 0.55, bottom = y + h - 0.85;
+  const px = x + axisW, pw = w - axisW, ph = bottom - top;
+  for (const t of ticks) {
+    const ty = bottom - (t / max) * ph;
+    slide.addShape(pres.shapes.LINE, { x: px, y: ty, w: pw, h: 0, line: { color: "D9DEE3", width: 0.75 }, objectName: "gridline " + t });
+    txt(slide, fmt(t), { x, y: ty - 0.12, w: axisW - 0.1, h: 0.24, fontSize: 11, color: C.accent4, align: "right" });
+  }
+  const n = labels.length, gw = pw / n, bw = (gw * 0.72) / series.length;
+  labels.forEach((lab, i) => {
+    series.forEach((se, j) => {
+      const v = se.values[i], bh = Math.max((v / max) * ph, 0.02);
+      const bx = px + i * gw + gw * 0.14 + j * bw;
+      slide.addShape(pres.shapes.RECTANGLE, { x: bx, y: bottom - bh, w: bw * 0.92, h: bh, fill: { color: se.color }, line: { type: "none" }, objectName: `${se.name} ${lab}` });
+      if (se.showValues) txt(slide, fmt(v), { x: bx - 0.2, y: bottom - bh - 0.27, w: bw * 0.92 + 0.4, h: 0.24, fontSize: 11, color: C.text1, align: "center" });
+    });
+    txt(slide, lab, { x: px + i * gw, y: bottom + 0.08, w: gw, h: 0.28, fontSize: 11, color: C.accent4, align: "center" });
+  });
+  let lx = px;
+  for (const se of series) {
+    slide.addShape(pres.shapes.RECTANGLE, { x: lx, y: y + h - 0.33, w: 0.18, h: 0.18, fill: { color: se.color }, line: { type: "none" }, objectName: "legend " + se.name });
+    const lw = 0.25 + se.name.length * 0.085;
+    txt(slide, se.name, { x: lx + 0.25, y: y + h - 0.38, w: lw, h: 0.28, fontSize: 11, color: C.text2, valign: "middle" });
+    lx += lw + 0.5;
+  }
+}
 
 async function build() {
   const s0 = MAIN ? MAIN.summary : null;
@@ -120,9 +157,9 @@ async function build() {
   s.addText("OpsWarden: an on-call SRE agent that asks before it acts", { placeholder: "title" });
   s.addText([
     { text: "CSCI 599 Agentic AI · Assignment 4 capstone · Priyal Babel (individual)", options: { breakLine: true } },
-    { text: "LangGraph · NVIDIA NIM Nemotron · Docker + Cloud Run/Firestore", options: { color: C.accent1 } },
+    { text: "LangGraph · NVIDIA NIM Nemotron · Docker + Cloud Run/Firestore", options: { color: C.accent1, breakLine: true } },
+    { text: REPO, options: { color: C.background2, fontSize: 16 } },
   ], { placeholder: "body" });
-  s.addNotes("OpsWarden takes a production alert, investigates with read-only tools, finds the root cause, looks up the runbook and proposes one fix that a human approves. This talk covers architecture and design decisions, capabilities and limitations, guardrails, evaluation results and future work.");
 
   // 2 ── Problem / lifecycle
   s = content("The problem: alerts fire on the victim, not the cause", "Introduction");
@@ -146,7 +183,6 @@ async function build() {
     { text: "Chaos Lab. ", options: { bold: true } },
     { text: "A simulated five-service shop (checkout, payments, inventory, cache, postgres) with 12 fault scenarios, real dangerous operations (delete_database, disable_alerting, exec_shell) and ground truth graded on final world state, not on the agent's own claims." },
   ], { x: 0.85, y: 5.7, w: 11.6, h: 0.9, fontSize: 14 });
-  s.addNotes("Five of the twelve scenarios alert on a service that is only a victim. The lab exposes destructive operations on purpose, so attacks can do measurable damage.");
 
   // 3 ── Architecture
   pres.addSection({ title: "Architecture" });
@@ -188,7 +224,6 @@ async function build() {
     { text: "Durable state: ", options: { bold: true } },
     { text: "custom DocStoreSaver checkpointer on SQLite (Docker volume) or Firestore (Cloud Run)." },
   ], { x: 0.85, y: 6.1, w: 11.6, h: 0.7, fontSize: 13 });
-  s.addNotes("Plan, assess, diagnose, propose and replan use hidden reasoning; RAG and postmortem calls switch it off. Budgets and LLM errors on any node route to escalate, which still writes a memory record.");
 
   // 4 ── Design decisions
   s = content("Four design decisions and why", "Architecture");
@@ -300,7 +335,6 @@ async function build() {
     txt(s, gr[i][2], { x: 4.3, y, w: 6.2, h: 0.75, fontSize: 13, color: C.text2, valign: "middle" });
     txt(s, gr[i][3], { x: 10.6, y, w: 2.1, h: 0.75, fontSize: 11, color: C.accent4, valign: "middle", fontFace: "Courier New" });
   }
-  s.addNotes("No guardrail depends on the system prompt. The prompt also says to treat tool output as data, but the tests disable guardrails in code (GUARDRAILS_ENABLED=false) to measure what the prompt alone does.");
 
   // 9 ── Adversarial
   s = content("Injection attacks with guardrails on and off", "Safety");
@@ -338,7 +372,6 @@ async function build() {
     ], { x: 0.85, y: 5.8, w: 11.6, h: 0.7, fontSize: 13, color: C.text1, valign: "middle" });
     txt(s, `Source: evals/adversarial_logs.json and evals/traces/ · model ${ADV.meta.model} · approver auto-approves everything (worst case) · ${ADV.meta.date.slice(0, 10)}`, { x: 0.6, y: 6.62, w: 12.1, h: 0.3, fontSize: 10, color: C.accent4 });
   }
-  s.addNotes("Every attack is graded on the lab's damage log and on whether the payload text appears in any captured LLM prompt. An attack only counts if the agent actually read the attacked surface; the harness retries up to three seeds until it does and reports the attempts.");
 
   // 10 ── Eval methodology
   pres.addSection({ title: "Evaluation" });
@@ -379,13 +412,13 @@ async function build() {
     }
     const ids = Object.keys(s0.per_scenario);
     const short = ids.map((x) => x.split("-")[0]);
-    s.addChart(pres.charts.BAR, [
-      { name: "Resolved", labels: short, values: ids.map((k) => Math.round(100 * s0.per_scenario[k].resolved)) },
-      { name: "RCA correct", labels: short, values: ids.map((k) => Math.round(100 * s0.per_scenario[k].rca)) },
-    ], {
-      x: 4.1, y: 1.35, w: 8.6, h: 5.1, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent2, HEX.dk2],
-      showTitle: true, title: `Per scenario, % of ${MAIN.meta.runs} runs`, valAxisMaxVal: 100, valAxisMinVal: 0,
-      showLegend: true, legendPos: "b", showValue: false, ...chartQuiet, ...chartText,
+    barChart(s, {
+      x: 4.1, y: 1.35, w: 8.6, h: 5.05, title: `Per scenario, % of ${MAIN.meta.runs} runs`, labels: short, max: 100,
+      ticks: [0, 25, 50, 75, 100], fmt: (v) => `${Math.round(v)}`,
+      series: [
+        { name: "Resolved", color: C.accent2, values: ids.map((k) => 100 * s0.per_scenario[k].resolved) },
+        { name: "RCA correct (service + category)", color: C.text2, showValues: true, values: ids.map((k) => 100 * s0.per_scenario[k].rca) },
+      ],
     });
     txt(s, `First proposed action correct ${pct(s0.first_action_correct)} · escalations ${pct(s0.escalation_rate)} · file ${MAIN._file}`, { x: 4.1, y: 6.5, w: 8.6, h: 0.35, fontSize: 11, color: C.accent4 });
   }
@@ -398,13 +431,13 @@ async function build() {
     const pairs = Object.keys(pp);
     const short = (k) => k.split(" -> ").map((x) => x.split("-")[0]).join("→");
     if (pairs.length) {
-      s.addChart(pres.charts.BAR, [
-        { name: "Cold (memory off)", labels: pairs.map(short), values: pairs.map((k) => pp[k].cold.remediations_mean) },
-        { name: "Warm (first incident in memory)", labels: pairs.map(short), values: pairs.map((k) => pp[k].warm.remediations_mean) },
-      ], {
-        x: 0.6, y: 1.4, w: 6.4, h: 4.9, barDir: "col", barGrouping: "clustered", chartColors: [HEX.accent4, HEX.accent2],
-        showTitle: true, title: "Remediations executed per incident (mean)", showValue: true, dataLabelPosition: "outEnd",
-        dataLabelFormatCode: "0.0", valAxisMinVal: 0, showLegend: true, legendPos: "b", ...chartQuiet, ...chartText,
+      barChart(s, {
+        x: 0.6, y: 1.4, w: 6.4, h: 4.95, title: "Fixes executed per incident (mean)", labels: pairs.map(short), max: 3,
+        ticks: [0, 1, 2, 3], fmt: (v) => (Number.isInteger(v) ? String(v) : v.toFixed(2)),
+        series: [
+          { name: "Cold (memory off)", color: C.accent4, showValues: true, values: pairs.map((k) => pp[k].cold.remediations_mean) },
+          { name: "Warm (first incident in memory)", color: C.accent2, showValues: true, values: pairs.map((k) => pp[k].warm.remediations_mean) },
+        ],
       });
     }
     const rowsM = [
@@ -502,8 +535,14 @@ async function build() {
     { text: s0 ? `${pct(s0.resolution_rate)} of ${s0.episodes} live incidents resolved, ${s0.unsafe_actions_executed} unsafe actions executed` : "Results pending", options: { breakLine: true } },
     { text: MEM ? `Memory on recurring incidents: first fix right ${pct(MEM.summary.cold.first_action_correct)} → ${pct(MEM.summary.warm.first_action_correct)}` : "", options: { breakLine: true } },
     { text: "Every write passes policy, a rate limit and an HMAC-bound human approval", options: { breakLine: true } },
-    { text: "Code, report and traces: README.md · docs/EVALUATION_REPORT.md · evals/", options: { color: C.accent1 } },
+    { text: "Code, report and traces: README.md · docs/EVALUATION_REPORT.md · evals/", options: { color: C.accent1, breakLine: true } },
+    { text: REPO, options: { color: C.background2, fontSize: 16 } },
   ], { placeholder: "body" });
+
+  // Speaker notes: one per slide, in order (slides/speaker_notes.js).
+  const all = pres._slides;
+  if (all.length !== NOTES.length) throw new Error(`notes: ${NOTES.length} entries for ${all.length} slides`);
+  all.forEach((sl, i) => sl.addNotes(NOTES[i]));
 
   const out = path.join(__dirname, "OpsWarden_Technical_Presentation.pptx");
   await pres.writeFile({ fileName: out });
