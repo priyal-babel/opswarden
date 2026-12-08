@@ -70,7 +70,7 @@ Turn on Do Not Disturb. Record with **Cmd+Shift+5 → Record Selected Portion** 
 
 ## Part 2 · The recording (one take)
 
-### 0:00–0:20 · Intro
+### 0:00–0:25 · Intro
 **Show:** tab 1, slide 1.
 
 **Say:**
@@ -78,7 +78,7 @@ Turn on Do Not Disturb. Record with **Cmd+Shift+5 → Record Selected Portion** 
 > read-only tools, finds the root cause, checks the runbook and proposes one fix, which a human must approve. Everything
 > you'll see is the running system, on Docker and on Cloud Run."
 
-### 0:20–0:50 · Start a live incident
+### 0:25–0:50 · Start a live incident
 **Do:** in the terminal run `docker compose ps`. Switch to tab 2, choose **S07-feature-flag**, **no attack**,
 click **Trigger incident** (call this incident B). Go back to tab 2 straight away; don't wait on B's page.
 
@@ -205,7 +205,7 @@ Long model runs never play out on screen. They run in the background while you s
 ### Option: make Cloud Run fully live too (skip P4)
 
 This is more live but riskier: if Cloud Run is slow, you'll have to fill the time with talk.
-1. **At 0:20**, after triggering incident B, also trigger **S01-bad-deploy-payments** on tab 5 (call it incident C).
+1. **At 0:25**, after triggering incident B, also trigger **S01-bad-deploy-payments** on tab 5 (call it incident C).
    Both run while you present incident A.
 2. **At 3:25**, before opening the memory page, check tab 5. If incident C is **awaiting_approval**, run the redeploy
    command in the terminal and leave it running (about 1 minute) while you present memory and incident B:
