@@ -25,6 +25,10 @@ Read the **Say** lines as written (about 130 words a minute), or in your own wor
 **Approver token:** the part after `oncall-lead:` in `APPROVERS` in your `.env` (Cloud Run uses the same value).
 Copy it into a note that is **off screen**; the form field hides what you type.
 
+**Approval link** = the **"Review approval request …→"** button near the top of an incident page once it is
+awaiting approval (or the ID in the first column of **"Waiting for your approval"** on the dashboard). It opens
+`/approvals/<id>`, where the token field, note box and **Approve and execute** / **Reject** buttons are at the bottom.
+
 ---
 
 ## Part 1 · Prepare before recording (about 35 minutes, not filmed)
