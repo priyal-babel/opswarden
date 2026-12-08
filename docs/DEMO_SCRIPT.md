@@ -13,7 +13,7 @@ Read the **Say** lines as written (about 130 words a minute), or in your own wor
 
 | Tab | What | Link |
 |---|---|---|
-| 1 | Slides (Keynote, slide 1) | `slides/OpsWarden_Technical_Presentation.pptx` |
+| 1 | Slides (Keynote, slide 1) | `~/Documents/Codex/csci599-a4/slides/OpsWarden_Technical_Presentation.pptx` |
 | 2 | Local dashboard | http://localhost:8080 |
 | 3 | Incident A (prepared) | http://localhost:8080/incidents/ + the ID you note in step P3 |
 | 4 | Local long-term memory | http://localhost:8080/memory |
@@ -29,9 +29,12 @@ Copy it into a note that is **off screen**; the form field hides what you type.
 
 ## Part 1 · Prepare before recording (about 35 minutes, not filmed)
 
+The project folder is **`~/Documents/Codex/csci599-a4`** (your `.env` is already in it). Run every terminal command
+in this script from that folder.
+
 **P1. Fresh local stack** (empty memory):
 ```bash
-cd opswarden
+cd ~/Documents/Codex/csci599-a4
 ```
 ```bash
 docker compose down -v && docker compose up -d --build
@@ -63,7 +66,7 @@ Cloud Run forgets its fault if it sits idle for about 15 minutes):
    ```
 4. Reload the incident page: still **awaiting_approval**, now served by the new revision.
 
-**P5. Screen.** Open tabs 1–8 in order. Browser zoom 125%. Terminal on the right, in the `opswarden` folder.
+**P5. Screen.** Open tabs 1–8 in order. Browser zoom 125%. Terminal on the right, in `~/Documents/Codex/csci599-a4` (run the `cd` command from P1 in that terminal).
 Turn on Do Not Disturb. Record with **Cmd+Shift+5 → Record Selected Portion** (or QuickTime), microphone on.
 
 ---
