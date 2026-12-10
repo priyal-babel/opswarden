@@ -79,11 +79,15 @@ def _start_incident(payload: dict[str, Any], client: str) -> dict[str, Any]:
     return {"incident_id": iid, "url": f"/incidents/{iid}"}
 
 
+_PROCESS_STARTED_AT = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+
+
 # ------------------------------------------------------------------ API
 @app.get("/healthz")
 @app.get("/api/health")  # Cloud Run reserves paths ending in 'z'
 def healthz() -> dict:
-    return {"ok": True, "store": get_settings().store_backend}
+    # process_started_at changes on every container restart or new revision; durable state must not.
+    return {"ok": True, "store": get_settings().store_backend, "process_started_at": _PROCESS_STARTED_AT}
 
 
 @app.post("/api/alerts")
