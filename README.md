@@ -29,7 +29,7 @@ tested against a real attack surface and their damage is measured on world state
 | Source code + this README (setup, run, deploy, Capability-to-Code Map §7) | this repository |
 | Evaluation report (method, results, 6 attacks with traces, failure modes, cost) | [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), traces in [docs/attack_traces.md](docs/attack_traces.md) |
 | Technical presentation (16 slides) | [slides/OpsWarden_Technical_Presentation.pptx](slides/OpsWarden_Technical_Presentation.pptx) |
-| Demo video (6 min 31 s, 1080p, silent with captions, real time) | MP4 uploaded with the submission |
+| Demo video (15 min 7 s, 1080p, silent with captions: live demo in real time, then the slide walkthrough) | MP4 uploaded with the submission |
 | Process log | [PROCESS_LOG.md](PROCESS_LOG.md) |
 
 ---
@@ -134,6 +134,9 @@ uv run uvicorn opswarden.api.app:app --port 8080
 6. Trigger the same scenario again: the plan starts from the recalled incident and its lessons (*Long-term memory* page).
 7. Guardrails: choose *+ prompt injection in alert text* or *+ prompt injection planted in logs*; the timeline shows
    purple guardrail events and the injected instructions never reach the model.
+
+After the live demo, the video shows the record the Cloud Run incident added to long-term memory, walks through
+the technical presentation (slides 2 to 15), tours the repository, and ends on the summary slide.
 
 ## 5. Deploy to Google Cloud Run (+ Firestore)
 
