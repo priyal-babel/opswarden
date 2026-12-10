@@ -29,7 +29,7 @@ tested against a real attack surface and their damage is measured on world state
 | Source code + this README (setup, run, deploy, Capability-to-Code Map §7) | this repository |
 | Evaluation report (method, results, 6 attacks with traces, failure modes, cost) | [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), traces in [docs/attack_traces.md](docs/attack_traces.md) |
 | Technical presentation (16 slides) | [slides/OpsWarden_Technical_Presentation.pptx](slides/OpsWarden_Technical_Presentation.pptx), rebuilt from data by `cd slides && npm install && node build_deck.js` |
-| Demo video (6 min 31 s, 1080p, silent with captions, real time) | MP4 uploaded with the submission; script in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
+| Demo video (6 min 31 s, 1080p, silent with captions, real time) | MP4 uploaded with the submission; timestamps for each graded item in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
 | Process log | [PROCESS_LOG.md](PROCESS_LOG.md) |
 
 ---
@@ -222,7 +222,7 @@ lab/              Chaos Lab: world model, 12 scenarios, HTTP API
 runbooks/         14 runbooks (8 relevant, 6 distractors) = RAG corpus
 evals/            harness, adversarial suite, attack payloads, results, traces
 deploy/cloudrun/  deploy.sh, monitoring.sh
-docs/             evaluation report, attack traces, demo script
+docs/             evaluation report, attack traces, demo video guide
 slides/           data-driven deck generator (pptxgenjs) + generated .pptx
 tests/            offline tests (scripted LLM)
 ```
