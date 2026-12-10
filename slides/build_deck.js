@@ -65,7 +65,7 @@ pres.defineSlideMaster({
   margin: [0.5, 0.6, 0.6, 0.6],
   slideNumber: { x: 12.4, y: 7.0, w: 0.5, h: 0.3, fontSize: 10, color: C.accent4, align: "right" },
   objects: [
-    { text: { text: "OpsWarden · CSCI 599 Assignment 4", options: { x: 0.6, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: C.accent4, margin: 0 } } },
+    { text: { text: "OpsWarden · CSCI 599 Final Capstone Project", options: { x: 0.6, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: C.accent4, margin: 0 } } },
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.35, w: 12.1, h: 0.85, fontSize: 30, bold: true, color: C.text1, fontFace: THEME.headFontFace, valign: "middle", margin: 0 }, text: "" } },
   ],
 });
@@ -156,7 +156,7 @@ async function build() {
   let s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Introduction" });
   s.addText("OpsWarden: an on-call SRE agent that asks before it acts", { placeholder: "title" });
   s.addText([
-    { text: "CSCI 599 Agentic AI · Assignment 4 capstone · Priyal Babel (individual)", options: { breakLine: true } },
+    { text: "CSCI 599 Agentic AI · Final Capstone Project · Priyal Babel (individual)", options: { breakLine: true } },
     { text: "LangGraph · NVIDIA NIM Nemotron · Docker + Cloud Run/Firestore", options: { color: C.accent1, breakLine: true } },
     { text: REPO, options: { color: C.background2, fontSize: 16 } },
   ], { placeholder: "body" });

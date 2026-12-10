@@ -1,6 +1,6 @@
 # OpsWarden — an on-call SRE incident-response agent
 
-CSCI 599 (Agentic AI), Assignment 4 capstone · individual submission · Fall 2026
+CSCI 599 (Agentic AI), Final Capstone Project · individual submission · Fall 2026
 
 OpsWarden receives a production alert, investigates with read-only observability tools, diagnoses the
 root cause (which is often *not* the service that alerted), looks up the remediation in the team's

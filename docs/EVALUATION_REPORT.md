@@ -1,6 +1,6 @@
 # OpsWarden — Evaluation Report
 
-CSCI 599 Agentic AI · Assignment 4 · Priyal Babel · evaluation runs of **4–5 December 2026** (UTC)
+CSCI 599 Agentic AI · Final Capstone Project · Priyal Babel · evaluation runs of **4–5 December 2026** (UTC)
 
 Every number in this report is produced by code in `evals/` and stored in `evals/results/*.json`,
 `evals/adversarial_logs.json` and `evals/traces/`. The tables in §3–§5 are generated

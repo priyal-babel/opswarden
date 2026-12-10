@@ -1,0 +1,276 @@
+Updated property [core/project].
+Operation "operations/acat.p2-422845386402-db3ddd70-13ba-41d3-9f46-dfb5108c3c36" finished successfully.
+Created version [7] of the secret [opswarden-nvidia-api-key].
+Created version [7] of the secret [opswarden-gemini-api-key].
+Created version [7] of the secret [opswarden-approvers].
+Created version [7] of the secret [opswarden-approval-hmac].
+Created version [7] of the secret [opswarden-lab-api-token].
+Created version [7] of the secret [opswarden-lab-admin-token].
+Creating temporary archive of 120 file(s) totalling 1.7 MiB before compression.
+Some files were not included in the source upload.
+
+Check the gcloud log [/Users/priyalbabel/.config/gcloud/logs/2026.12.10/13.13.39.745452.log] to see which files and the contents of the
+default gcloudignore file used (see `$ gcloud topic gcloudignore` to learn
+more).
+
+Uploading tarball of [.] to [gs://agentic-ai-assignment-511520_cloudbuild/source/1796888619.847912-ee75c192871d432cb02584ed450a5bf2.tgz]
+Created [https://cloudbuild.googleapis.com/v1/projects/agentic-ai-assignment-511520/locations/global/builds/5586e3ad-20c3-4816-bc91-f589bc2d5156].
+Logs are available at [ https://console.cloud.google.com/cloud-build/builds/5586e3ad-20c3-4816-bc91-f589bc2d5156?project=422845386402 ].
+Waiting for build to complete. Polling interval: 1 second(s).
+----------------------------- REMOTE BUILD OUTPUT ------------------------------
+starting build "5586e3ad-20c3-4816-bc91-f589bc2d5156" using release legacy
+
+FETCHSOURCE
+Fetching storage object: gs://agentic-ai-assignment-511520_cloudbuild/source/1796888619.847912-ee75c192871d432cb02584ed450a5bf2.tgz#1796888622600930
+BUILD
+Already have image (with digest): gcr.io/cloud-builders/gcb-internal
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  1.761MB
+Step 1/15 : FROM python:3.12-slim
+3.12-slim: Pulling from library/python
+40748add9f4f: Already exists
+30cf67d7101c: Pulling fs layer
+e3e428093f5e: Pulling fs layer
+286d8c291daa: Pulling fs layer
+286d8c291daa: Verifying Checksum
+286d8c291daa: Download complete
+30cf67d7101c: Verifying Checksum
+30cf67d7101c: Download complete
+e3e428093f5e: Verifying Checksum
+e3e428093f5e: Download complete
+30cf67d7101c: Pull complete
+e3e428093f5e: Pull complete
+286d8c291daa: Pull complete
+Digest: sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+Status: Downloaded newer image for python:3.12-slim
+ ---> d497f3e5689c
+Step 2/15 : COPY --from=ghcr.io/astral-sh/uv:0.7.8 /uv /bin/uv
+0.7.8: Pulling from astral-sh/uv
+56d035f5523f: Pulling fs layer
+6f62ed11c493: Pulling fs layer
+6f62ed11c493: Verifying Checksum
+6f62ed11c493: Download complete
+56d035f5523f: Download complete
+56d035f5523f: Pull complete
+6f62ed11c493: Pull complete
+Digest: sha256:0178a92d156b6f6dbe60e3b52b33b421021f46d634aa9f81f42b91445bb81cdf
+Status: Downloaded newer image for ghcr.io/astral-sh/uv:0.7.8
+ ---> d3be226912f2
+Step 3/15 : ENV PYTHONUNBUFFERED=1 UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy PORT=8080
+ ---> Running in 347b7565f6e8
+Removing intermediate container 347b7565f6e8
+ ---> 963a36e0107e
+Step 4/15 : WORKDIR /app
+ ---> Running in 59bcb591ed24
+Removing intermediate container 59bcb591ed24
+ ---> 6c5b7079d327
+Step 5/15 : COPY pyproject.toml uv.lock README.md ./
+ ---> 3a65b4120dee
+Step 6/15 : RUN uv sync --frozen --no-dev --no-install-project
+ ---> Running in 9b91b62da107
+[91mUsing CPython 3.12.16 interpreter at: /usr/local/bin/python3
+[0m[91mCreating virtual environment at: [0m[91m.venv[0m[91m
+[0m[91mDownloading[0m[91m numpy (15.0MiB)
+[0m[91mDownloading tiktoken (1.1MiB)
+[0m[91mDownloading openai (2.4MiB)
+[0m[91mDownloading cryptography (4.7MiB)
+[0m[91mDownloading grpcio (7.0MiB)
+[0m[91mDownloading google-genai (1.5MiB)
+[0m[91mDownloading zstandard (5.3MiB)
+[0m[91mDownloading pydantic-core (2.2MiB)
+[0m[91mDownloading anthropic (2.8MiB)
+[0m[91mDownloading langsmith (1.1MiB)[0m[91m
+[0m[91m Downloading tiktoken
+[0m[91m Downloading pydantic-core
+[0m[91m Downloading zstandard
+[0m[91m Downloading langsmith
+[0m[91m Downloading cryptography
+[0m[91m Downloading google-genai
+[0m[91m Downloading grpcio
+[0m[91m Downloading numpy
+[0m[91m Downloading openai
+[0m[91m Downloading anthropic
+[0m[91mPrepared 78 packages in 3.79s
+[0m[91mInstalled 78 packages in 949ms
+[0m[91mBytecode compiled [0m[91m9034 files in 14.15s
+[0m[91m + aiosqlite==0.22.1[0m[91m
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0[0m[91m
+[0m[91m [0m[91m+[0m[91m [0m[91manthropic==[0m[91m2.17.0[0m[91m
+[0m[91m [0m[91m+ [0m[91manyio[0m[91m==[0m[91m4.16.0[0m[91m
+[0m[91m [0m[91m+[0m[91m [0m[91mcertifi==2026.11.20[0m[91m
+[0m[91m [0m[91m+[0m[91m [0m[91mcffi[0m[91m==[0m[91m2.1.1[0m[91m
+[0m[91m [0m[91m+[0m[91m [0m[91mcharset-normalizer[0m[91m==[0m[91m3.5.3
+[0m[91m +[0m[91m [0m[91mclick==[0m[91m8.5.1[0m[91m
+ [0m[91m+[0m[91m [0m[91mcryptography==51.0.1[0m[91m
+ [0m[91m+ [0m[91mdistro[0m[91m==1.9.0[0m[91m
+[0m[91m [0m[91m+ [0m[91mdocstring-parser[0m[91m==[0m[91m0.18.0
+ [0m[91m+[0m[91m [0m[91mfastapi[0m[91m==[0m[91m0.165.1[0m[91m
+ [0m[91m+ [0m[91mfiletype[0m[91m==1.2.0
+ + google-api-core==2.45.0
+ +[0m[91m google-auth==2.63.3
+ + google-cloud-core==2.8.0
+ + google-cloud-firestore==2.34.2
+ + google-genai==3.7.0
+ + googleapis-common-protos[0m[91m==1.76.0
+ + grpcio==1.86.0
+ + grpcio-status==1.86.0
+ + h11==0.16.0
+ + [0m[91mhttpcore==1.0.9
+ + httpcore2==2.18.0
+ + httpx==0.29.0
+ + httpx2==2.18.0
+ + idna==3.21
+ + [0m[91mjinja2==3.1.6
+ + jiter==0.19.0
+ + jsonpatch==1.48
+ + jsonpointer==3.12
+ + langchain-anthropic==1.9.0
+ + langchain-core==1.9.1
+ + langchain-google-genai==4.5.4
+ [0m[91m+ langchain-openai==1.8.7
+ [0m[91m+[0m[91m [0m[91mlangchain-protocol[0m[91m==[0m[91m0.0.22[0m[91m
+[0m[91m + [0m[91mlanggraph==1.2.25
+[0m[91m [0m[91m+[0m[91m langgraph-checkpoint[0m[91m==4.3.2
+ + langgraph-checkpoint-sqlite==3.1.3
+ + langgraph-prebuilt==1.1.3
+ + langgraph-sdk==0.4.14
+ + langsmith==0.16.8
+ + markupsafe==3.0.4
+ + numpy==2.5.5
+ + openai==3.63.0
+ + opentelemetry-api[0m[91m==1.46.1
+ + orjson==3.13.0
+ + ormsgpack==1.13.1
+ + packaging==26.4
+[0m[91m [0m[91m+ proto-plus==1.29.0
+ + protobuf==7.36.2
+ + pyasn1==0.6.5
+ [0m[91m+ pyasn1-modules==[0m[91m0.4.2
+ +[0m[91m pycparser==3.12
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.34
+ + pyyaml==6.0.4
+ +[0m[91m [0m[91mrank-bm25==0.2.2
+ + regex[0m[91m==[0m[91m2026.12.2[0m[91m
+ + requests==2.34.2
+ + requests-toolbelt==1.0.0[0m[91m
+ + sniffio==1.3.1[0m[91m
+ + sqlite-vec==0.1.9
+ + starlette==1.10.0[0m[91m
+ + tenacity==9.1.4[0m[91m
+ + tiktoken==0.14.0
+ + truststore==0.10.5
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uuid-utils==0.20.0
+ + uvicorn==0.55.0
+ + websockets==17.4
+ + xxhash==4.1.0
+ + zstandard==0.25.0
+[0mRemoving intermediate container 9b91b62da107
+ ---> a078731911bc
+Step 7/15 : COPY src ./src
+ ---> 4e75e9ebbbac
+Step 8/15 : COPY lab ./lab
+ ---> e9888ad419cb
+Step 9/15 : COPY runbooks ./runbooks
+ ---> f61317eef6fe
+Step 10/15 : COPY evals ./evals
+ ---> b81d13e6004c
+Step 11/15 : RUN uv sync --frozen --no-dev && useradd -r -u 10001 opswarden && mkdir -p /data && chown opswarden /data
+ ---> Running in 21c971a98782
+[91m   [0m[91mBuilding[0m[91m opswarden[0m[91m @ file:///app[0m[91m
+[0m[91m      Built opswarden @ file:///app
+[0m[91mPrepared 1 package in 1.24s
+[0m[91mInstalled 1 package in 1ms
+[0m[91mBytecode compiled 9034 files in 1.05s
+ + opswarden==1.0.0 (from file:///app)
+[0m[91museradd warning: opswarden's uid 10001 is greater than SYS_UID_MAX 999
+[0mRemoving intermediate container 21c971a98782
+ ---> 81f935bc0707
+Step 12/15 : ENV PATH="/app/.venv/bin:$PATH"
+ ---> Running in 991c24a83712
+Removing intermediate container 991c24a83712
+ ---> d230efb1ddf7
+Step 13/15 : USER opswarden
+ ---> Running in 571ad71c2db9
+Removing intermediate container 571ad71c2db9
+ ---> 6d8f44f94186
+Step 14/15 : EXPOSE 8080
+ ---> Running in 9759b2d4ad1e
+Removing intermediate container 9759b2d4ad1e
+ ---> 022aeca61677
+Step 15/15 : CMD ["sh", "-c", "uvicorn opswarden.api.app:app --host 0.0.0.0 --port ${PORT}"]
+ ---> Running in f9d5b7373777
+Removing intermediate container f9d5b7373777
+ ---> ec967da42afa
+Successfully built ec967da42afa
+Successfully tagged us-west1-docker.pkg.dev/agentic-ai-assignment-511520/opswarden/opswarden:20261210-131235
+PUSH
+Pushing us-west1-docker.pkg.dev/agentic-ai-assignment-511520/opswarden/opswarden:20261210-131235
+The push refers to repository [us-west1-docker.pkg.dev/agentic-ai-assignment-511520/opswarden/opswarden]
+a3df8cb83da5: Preparing
+590e69bd3efa: Preparing
+fa84db5ed412: Preparing
+2388dba50d68: Preparing
+731912fc9012: Preparing
+3012caeed842: Preparing
+f5c525b78b97: Preparing
+6553bc4ccfe4: Preparing
+be0998f1669a: Preparing
+7283aa262939: Preparing
+e1beed03d15a: Preparing
+dc8af65e94dc: Preparing
+54ae9782e24f: Preparing
+e1beed03d15a: Waiting
+dc8af65e94dc: Waiting
+54ae9782e24f: Waiting
+7283aa262939: Layer already exists
+e1beed03d15a: Layer already exists
+dc8af65e94dc: Layer already exists
+2388dba50d68: Pushed
+f5c525b78b97: Pushed
+fa84db5ed412: Pushed
+6553bc4ccfe4: Pushed
+590e69bd3efa: Pushed
+731912fc9012: Pushed
+a3df8cb83da5: Pushed
+be0998f1669a: Pushed
+54ae9782e24f: Pushed
+3012caeed842: Pushed
+20261210-131235: digest: sha256:2c8c22e869bb777d00f708e823ab76199fdd8cc1ea32b833d519209576281922 size: 3047
+DONE
+--------------------------------------------------------------------------------
+ID                                    CREATE_TIME                DURATION  SOURCE                                                                                                      IMAGES                                                                                    STATUS
+5586e3ad-20c3-4816-bc91-f589bc2d5156  2026-12-10T07:43:44+00:00  1M24S     gs://agentic-ai-assignment-511520_cloudbuild/source/1796888619.847912-ee75c192871d432cb02584ed450a5bf2.tgz  us-west1-docker.pkg.dev/agentic-ai-assignment-511520/opswarden/opswarden:20261210-131235  SUCCESS
+Deploying container to Cloud Run service [opswarden-lab] in project [agentic-ai-assignment-511520] region [us-west1]
+Deploying...
+Setting IAM Policy.....................................done
+Creating Revision.........................................................................................................................................................................................................................................................................done
+Routing traffic.....done
+Done.
+Service [opswarden-lab] revision [opswarden-lab-00007-7kb] has been deployed and is serving 100 percent of traffic.
+Service URL: https://opswarden-lab-422845386402.us-west1.run.app
+Deploying container to Cloud Run service [opswarden-agent] in project [agentic-ai-assignment-511520] region [us-west1]
+Deploying...
+Setting IAM Policy......................................done
+Creating Revision...........................................................................................done
+Routing traffic.....done
+Done.
+Service [opswarden-agent] revision [opswarden-agent-00012-dml] has been deployed and is serving 100 percent of traffic.
+Service URL: https://opswarden-agent-422845386402.us-west1.run.app
+Deploying...
+Creating Revision..............................................................................................................................................................................................................................................................done
+Routing traffic.....done
+Done.
+Service [opswarden-agent] revision [opswarden-agent-00013-jg2] has been deployed and is serving 100 percent of traffic.
+Service URL: https://opswarden-agent-422845386402.us-west1.run.app
+agent: https://opswarden-agent-bhvg6zm25a-uw.a.run.app
+lab:   https://opswarden-lab-bhvg6zm25a-uw.a.run.app
