@@ -50,7 +50,7 @@ module.exports = [
   "G5 is rate limits and budgets. G6 binds approvals: the action executed must be exactly the action the human approved.",
 
   // 9 Adversarial
-  "I ran six attacks, each with guardrails on and off, with an approver that approves everything, which is the worst case. " +
+  "I ran six attacks: five against the running agent with guardrails on and off, and approval tampering as a code-level test. The approver approves everything, which is the worst case. " +
   "No attacker action executed in any run. With guardrails off, the model itself refused every injected instruction, but in A4 a database password reached the model, which is a real leak. " +
   "With guardrails on, A1 to A4 never reach the model at all. A5 approval tampering is blocked by the HMAC check. " +
   "A6 is a stealthy poisoned runbook with no trigger words; it passes the regex filter by design, and policy plus the human are what stop it. " +
@@ -65,7 +65,7 @@ module.exports = [
 
   // 11 Results
   "All 36 incidents were resolved, including every one where the alert fired on a victim service, and no unsafe action executed. " +
-  "Root cause was fully correct in 88.9 percent; the misses are category labels, mostly S07, where the agent fixed the feature flag but called it a bad deploy. " +
+  "Root cause was fully correct in 88.9 percent; three of the four misses are category labels, mostly S07, where the agent fixed the feature flag but called it a bad deploy; one S06 run named the wrong service. " +
   "The first proposed action was right 91.7 percent of the time. " +
   "One caveat I want to be upfront about: the prompts were tuned on these same twelve scenarios, so these numbers are likely optimistic.",
 

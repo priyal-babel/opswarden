@@ -499,8 +499,8 @@ async function build() {
   s = content("Limitations and observed failure modes", "Limits and next steps");
   const wrong = MAIN ? MAIN.episodes.filter((e) => !e.rca_correct) : [];
   const fm = [
-    ["Category confusion", `${wrong.length} of ${MAIN ? MAIN.episodes.length : "?"} episodes applied the right fix under the wrong fault category (e.g. S07's feature flag labelled bad_deploy). Resolution overstates diagnosis quality.`],
-    ["First fix on the alerting service", "S06 alerts on payments but inventory's pool is misconfigured. In 6 of 6 runs the first fix targeted payments; verify_recovery caught it and the re-plan fixed inventory."],
+    ["Category confusion", `${wrong.filter((e) => e.rca_service_correct).length} of ${MAIN ? MAIN.episodes.length : "?"} episodes applied the right fix to the right service under the wrong fault category (e.g. S07's feature flag labelled bad_deploy); 1 S06 run named the wrong service. Resolution overstates diagnosis quality.`],
+    ["First fix on the alerting service", "S06 alerts on payments but inventory's pool is misconfigured. In all 6 runs without memory the first fix targeted payments; verify_recovery caught it and the re-plan fixed inventory in 5, while 1 escalated after 3 failed fixes."],
     ["Rate limits on the free tier", "NIM 429s: 34% of attempts in run 1 fell back to Gemini; with backoff, waiting is a 31 s median per incident. Evals run sequentially."],
     ["Regex injection filter", "Paraphrased or stealthy instructions (A6) pass G2; G4 policy and the human are the remaining defences."],
     ["Simulator, not production", "12 scripted faults on 5 services. No multi-fault incidents, partial outages or noisy metrics; numbers do not transfer to a real fleet."],
