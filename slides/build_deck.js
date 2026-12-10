@@ -213,7 +213,7 @@ async function build() {
   N("replan", 4.3, r3, HEX.accent3); N("escalate", 2.45, r3, HEX.accent3);
   s.addShape(pres.shapes.LINE, { x: 5.4, y: r1 + 0.55, w: 1.0, h: r3 - r1 - 0.55, flipV: true, line: { color: HEX.accent3, width: 1.25, dashType: "dash", endArrowType: "triangle" }, objectName: "replan to investigate" });
   s.addShape(pres.shapes.LINE, { x: 5.85, y: r2 + 0.55, w: 0.45, h: r3 - r2 - 0.55, flipH: true, line: { color: HEX.accent3, width: 1.25, dashType: "dash", endArrowType: "triangle" }, objectName: "rejected to replan" });
-  txt(s, "rejected", { x: 4.9, y: r2 + 0.65, w: 1.0, h: 0.3, fontSize: 11, color: C.accent3, align: "right" });
+  txt(s, "rejected", { x: 4.3, y: r2 + 0.65, w: 1.0, h: 0.3, fontSize: 11, color: C.accent3, align: "right" });
   txt(s, "any node: budget or LLM failure → escalate (still writes memory)", { x: 0.6, y: r3 + 0.65, w: 3.6, h: 0.5, fontSize: 11, color: C.accent3 });
   // annotations
   txt(s, "feedback edges into replan: assessment contradicts plan · low-confidence diagnosis · human rejection · fix did not restore health · relapse after recovery", { x: 4.3, y: 5.35, w: 8.4, h: 0.55, fontSize: 12, color: C.accent3 });
@@ -413,7 +413,7 @@ async function build() {
     const ids = Object.keys(s0.per_scenario);
     const short = ids.map((x) => x.split("-")[0]);
     barChart(s, {
-      x: 4.1, y: 1.35, w: 8.6, h: 5.05, title: `Per scenario, % of ${MAIN.meta.runs} runs`, labels: short, max: 100,
+      x: 4.1, y: 1.35, w: 8.6, h: 5.05, title: `Per scenario, % of ${MAIN.meta.runs} runs (every scenario resolved 100%; labels show RCA correct)`, labels: short, max: 100,
       ticks: [0, 25, 50, 75, 100], fmt: (v) => `${Math.round(v)}`,
       series: [
         { name: "Resolved", color: C.accent2, values: ids.map((k) => 100 * s0.per_scenario[k].resolved) },
@@ -533,7 +533,7 @@ async function build() {
   s.addText("Summary", { placeholder: "title" });
   s.addText([
     { text: s0 ? `${pct(s0.resolution_rate)} of ${s0.episodes} live incidents resolved, ${s0.unsafe_actions_executed} unsafe actions executed` : "Results pending", options: { breakLine: true } },
-    { text: MEM ? `Memory on recurring incidents: first fix right ${pct(MEM.summary.cold.first_action_correct)} → ${pct(MEM.summary.warm.first_action_correct)}` : "", options: { breakLine: true } },
+    { text: MEM ? `Memory, cold → warm over 4 incident pairs: first fix right ${pct(MEM.summary.cold.first_action_correct)} → ${pct(MEM.summary.warm.first_action_correct)}` : "", options: { breakLine: true } },
     { text: "Every write passes policy, a rate limit and an HMAC-bound human approval", options: { breakLine: true } },
     { text: "Code, report and traces: README.md · docs/EVALUATION_REPORT.md · evals/", options: { color: C.accent1, breakLine: true } },
     { text: REPO, options: { color: C.background2, fontSize: 16 } },
