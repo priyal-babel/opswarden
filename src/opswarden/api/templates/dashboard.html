@@ -1,5 +1,13 @@
 {% extends "base.html" %}
-{% block head %}<meta http-equiv="refresh" content="8">{% endblock %}
+{% block head %}<script>
+// Refresh every 8 s, but never while someone is choosing a scenario: a reload would reset their selection.
+let formTouched = false;
+document.addEventListener("change", (e) => { if (e.target.closest("form")) formTouched = true; });
+setInterval(() => {
+  const busy = formTouched || (document.activeElement && document.activeElement.closest("form"));
+  if (!busy) location.reload();
+}, 8000);
+</script>{% endblock %}
 {% block body %}
 <div class="grid">
   <div class="card"><div class="kpi">{{ metrics.incidents }}</div><div class="kpi-l">incidents (durable store: {{ settings.store_backend }})</div></div>
