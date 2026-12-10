@@ -28,8 +28,8 @@ tested against a real attack surface and their damage is measured on world state
 |---|---|
 | Source code + this README (setup, run, deploy, Capability-to-Code Map §7) | this repository |
 | Evaluation report (method, results, 6 attacks with traces, failure modes, cost) | [docs/EVALUATION_REPORT.md](docs/EVALUATION_REPORT.md), traces in [docs/attack_traces.md](docs/attack_traces.md) |
-| Technical presentation (16 slides) | [slides/OpsWarden_Technical_Presentation.pptx](slides/OpsWarden_Technical_Presentation.pptx), rebuilt from data by `cd slides && npm install && node build_deck.js` |
-| Demo video (6 min 31 s, 1080p, silent with captions, real time) | MP4 uploaded with the submission; timestamps for each graded item in [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) |
+| Technical presentation (16 slides) | [slides/OpsWarden_Technical_Presentation.pptx](slides/OpsWarden_Technical_Presentation.pptx) |
+| Demo video (6 min 31 s, 1080p, silent with captions, real time) | MP4 uploaded with the submission |
 | Process log | [PROCESS_LOG.md](PROCESS_LOG.md) |
 
 ---
@@ -222,8 +222,8 @@ lab/              Chaos Lab: world model, 12 scenarios, HTTP API
 runbooks/         14 runbooks (8 relevant, 6 distractors) = RAG corpus
 evals/            harness, adversarial suite, attack payloads, results, traces
 deploy/cloudrun/  deploy.sh, monitoring.sh
-docs/             evaluation report, attack traces, demo video guide
-slides/           data-driven deck generator (pptxgenjs) + generated .pptx
+docs/             evaluation report, attack traces, generated evaluation tables
+slides/           technical presentation (.pptx)
 tests/            offline tests (scripted LLM)
 ```
 
@@ -239,6 +239,5 @@ Frameworks and libraries (LangGraph, LangChain, FastAPI, google-cloud-firestore,
 their public APIs (import statements). One adapted source, attributed in code per Section 7:
 `src/opswarden/storage/checkpointer.py` — adapted from LangGraph's `SqliteSaver`
 (<https://github.com/langchain-ai/langgraph/blob/main/libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/__init__.py>)
-to re-implement its checkpoint semantics on SQLite/Firestore documents. `slides/apply_theme.js` is a helper copied
-unchanged from the slide-building skill used by Claude Code (writes theme colours into the .pptx). AI-assisted
+to re-implement its checkpoint semantics on SQLite/Firestore documents. AI-assisted
 development is disclosed in `PROCESS_LOG.md`.
